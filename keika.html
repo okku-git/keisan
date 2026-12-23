@@ -1,0 +1,266 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>インボイス経過措置の計算ツール｜70%・50%・30%を仕入日から自動判定</title><meta name="description" content="免税事業者など、インボイスを出せない相手からの仕入れで控除できる消費税額を、仕入日から割合を選んで計算します。"><link rel="canonical" href="https://okku-git.github.io/keisan/keika.html"><style>:root{--ink:#1d2a30;--soft:#5a6a70;--line:#c9d3d2;--paper:#fbfcfa;--in:#fff;--out:#e9f1ec;--go:#17594a;--bad:#a3341f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e3eae7;--soft:#a0b0ac;--line:#3b4a49;--paper:#151d1e;--in:#1f2a2b;--out:#1d322c;--go:#7fcdb5;--bad:#ff9d86;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:0 20px}header{padding-top:16px;padding-bottom:12px;border-bottom:3px double var(--line)}header a{color:var(--ink);text-decoration:none;font-weight:700}
+h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.35;margin:28px 0 8px;text-wrap:balance}h2{font-size:1.15rem;margin:40px 0 8px}
+.lead,main>ul:not(.list){max-width:46em}.lead{margin:0 0 22px;color:var(--soft)}a{color:var(--go)}li{margin:4px 0}
+.opts{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:8px}.opts label{display:grid;font-size:.85rem;color:var(--soft)}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:3px;padding:7px 10px;min-height:42px}
+:focus-visible{outline:3px solid var(--go);outline-offset:1px}.tip,.day,.say{font-size:.88rem;color:var(--soft)}.say{min-height:2em}.say textarea{display:block;width:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;font-size:.88rem;color:var(--soft);padding-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:right;white-space:nowrap}thead th{font-size:.82rem;font-weight:600;text-align:center;white-space:normal;min-width:5.5em}
+.out{background:var(--out)}.work{width:100%}.work tbody td:not(.out):not(.err){padding:0}.work tbody input{width:100%;min-width:4.6em;border:0;border-radius:0;text-align:right;background:var(--in)}
+.work tbody th,.work thead th:first-child{min-width:0;color:var(--soft);font-weight:400}.work .err,.work thead td,.work tfoot td:last-child{border:0;color:var(--bad);text-align:left;font-size:.85rem;min-width:0}.bad input{box-shadow:inset 3px 0 var(--bad)}
+.text input{min-width:9.5em!important}.work th,.work td{padding:6px 8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{cursor:pointer}.main{background:var(--go);color:var(--paper);border-color:var(--go);font-weight:700}
+.list{list-style:none;padding:0}.list li{border-top:1px solid var(--line);padding:12px 0;margin:0}.list a{font-weight:700}.list span{display:block;font-size:.9rem;color:var(--soft)}
+footer{margin-top:56px;padding-bottom:32px;border-top:3px double var(--line);font-size:.84rem;color:var(--soft)}
+@media(max-width:640px){.work,.work tbody,.work tfoot{display:block}.work thead{display:none}.work tbody tr{display:block;border:1px solid var(--line);margin-bottom:14px}.work tbody th{display:block;text-align:left;border:0}
+.work tbody td,.work tbody td:not(.out):not(.err){display:grid;grid-template-columns:11em 1fr;align-items:center;gap:8px;border:0;border-top:1px solid var(--line);padding:4px 10px;white-space:normal}.work tbody td::before{content:attr(data-name);text-align:left;font-size:.82rem;color:var(--soft)}
+.work tbody .err{display:block;border:0;padding:0 10px}.work tbody .err:not(:empty){padding:6px 10px}.work tbody .err::before{content:none}.work tbody input{min-width:0}.work tfoot tr{display:block}.work tfoot th,.work tfoot td{display:block;text-align:right}.work tfoot td:empty{display:none}.work tfoot td::before{content:attr(data-name) '　';color:var(--soft);font-size:.82rem}}
+</style></head><body><header><a href="index.html">経理と出荷の計算表</a></header><main><h1>インボイス経過措置の控除額（80・70・50・30%）</h1><p class="lead">免税事業者など、インボイスを出せない相手からの仕入れで控除できる消費税額を、仕入日から割合を選んで計算します。</p>
+<section id="tool" data-id="keika" data-rows="[[&quot;2026/9/30&quot;,&quot;110,000&quot;,&quot;10&quot;],[&quot;2026/10/1&quot;,&quot;110,000&quot;,&quot;10&quot;],[&quot;2026/10/15&quot;,&quot;32,400&quot;,&quot;8&quot;]]"><noscript><p>計算にはJavaScriptが必要です。下の早見表はそのまま読めます。</p></noscript><div class="opts"><label>1円未満の端数<select data-opt="how"><option value="down">切り捨て</option><option value="round">四捨五入</option><option value="up">切り上げ</option></select></label></div><p class="tip">例が入っています。Excelの範囲をコピーして左上の欄に貼り付けると、例は消えて入れ替わります。</p><div class="scroll"><table class="work"><thead><tr><th scope="col">行</th><th scope="col">仕入日</th><th scope="col">税込金額</th><th scope="col">税率</th><th scope="col" class="out">控除割合</th><th scope="col" class="out">消費税相当額</th><th scope="col" class="out">控除できる額</th><th scope="col" class="out">控除できない額</th><th scope="col" class="out">控除後の仕入額</th><td></td></tr></thead><tbody></tbody><tfoot hidden></tfoot></table></div><div class="acts"><button type="button" data-act="copy" class="main">結果をコピー</button><button type="button" data-act="add">行を足す</button><button type="button" data-act="clear">空にする</button></div><div class="say" role="status"></div></section>
+<h2>早見表</h2><div class="scroll" tabindex="0" role="region" aria-label="早見表"><table class="ref"><caption>税込110,000円（税率10%）を仕入れた日ごとの控除額</caption><thead><tr><th scope="col">仕入日</th><th scope="col">税込金額</th><th scope="col">税率</th><th scope="col">控除割合</th><th scope="col">消費税相当額</th><th scope="col">控除できる額</th><th scope="col">控除できない額</th><th scope="col">控除後の仕入額</th></tr></thead><tbody><tr><td>2026/9/30</td><td>110,000</td><td>10</td><td class="out">80%</td><td class="out">10,000</td><td class="out">8,000</td><td class="out">2,000</td><td class="out">102,000</td></tr><tr><td>2026/10/1</td><td>110,000</td><td>10</td><td class="out">70%</td><td class="out">10,000</td><td class="out">7,000</td><td class="out">3,000</td><td class="out">103,000</td></tr><tr><td>2028/10/1</td><td>110,000</td><td>10</td><td class="out">50%</td><td class="out">10,000</td><td class="out">5,000</td><td class="out">5,000</td><td class="out">105,000</td></tr><tr><td>2030/10/1</td><td>110,000</td><td>10</td><td class="out">30%</td><td class="out">10,000</td><td class="out">3,000</td><td class="out">7,000</td><td class="out">107,000</td></tr><tr><td>2031/10/1</td><td>110,000</td><td>10</td><td class="out">0%</td><td class="out">10,000</td><td class="out">0</td><td class="out">10,000</td><td class="out">110,000</td></tr></tbody></table></div><h2>計算のしかた</h2><ul><li>消費税相当額 ＝ 税込金額 × 税率 ÷（100＋税率）</li><li>控除できる額 ＝ 消費税相当額 × その日の割合</li><li>割合は2026年9月30日まで80%、2028年9月30日まで70%、2030年9月30日まで50%、2031年9月30日まで30%、その後は0%です。</li><li>「控除後の仕入額」は、控除できない消費税を仕入れの金額に含めたときの額です。</li></ul><h2>使う前に</h2><ul><li>1つの相手からの税込仕入れが年または事業年度で1億円（2026年10月1日より前に始まる課税期間は10億円）を超えた分は対象外です。この計算では判定しません。</li><li>控除には帳簿と請求書等の保存など、ほかの要件があります。</li><li>1行ごとに端数を処理します。会計ソフトや申告書での積み上げ・割戻しの計算とは、数円違うことがあります。</li></ul><h2>元の資料</h2><ul><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm">国税庁 No.6498 適格請求書等保存方式</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/pdf/0026002-095.pdf">国税庁 令和8年度税制改正の資料（PDF）</a></li></ul><p class="day">資料の確認：2026年12月24日</p><h2>関連する計算</h2><ul><li><a href="gensen.html">報酬の源泉徴収と手取りからの逆算</a></li><li><a href="site.html">支払サイトの日数（締め日と支払日から）</a></li></ul></main><footer><p>入れた内容はこのページの中だけで計算し、外に送りません。ページを閉じると消えます。</p><p>計算と文章は生成AIを使って作り、計算は自動の試験で確かめています。税理士などの専門家の確認は受けていません。大事な金額は、元の資料でも確かめてください。</p><p>作成：okku-lab</p></footer><script>'use strict';
+// Every tool is one entry: cols (what is typed), opts, outs (what comes back) and run(rows, opts).
+// run gives one result per row: an array as long as outs, or {err:'...'}. No page, no network.
+(function(root){
+const Z=s=>String(s==null?'':s).replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\u2212\u2010\u2013\u2015]/g,'-').trim();
+class Bad extends Error{}
+const bad=m=>{throw new Bad(m)};
+function num(s,name,{min=0,max=1e11,dec=0,unit=''}={}){
+  let t=Z(s).replace(/^[¥\\\u00a5]\s*/,'');
+  if(unit)for(const u of unit.split('|'))if(t.endsWith(u)){t=t.slice(0,-u.length).trim();break}
+  if(t==='')bad(name+'を入れてください');
+  if(/\d\s+\d/.test(t))bad(name+'に数字が2つ入っています'); // never join them into one
+  if(/,/.test(t)&&!/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))bad(name+'のカンマの位置を確かめてください');
+  t=t.replace(/,/g,'');
+  if(!/^-?\d+(\.\d+)?$/.test(t))bad(name+'は数字で入れてください');
+  const d=(t.split('.')[1]||'').replace(/0+$/,'').length;
+  if(d>dec)bad(dec?`${name}は小数${dec}桁までです`:name+'は整数で入れてください');
+  const n=Number(t);
+  if(n<min)bad(`${name}は${min.toLocaleString('ja-JP')}以上で入れてください`);
+  if(n>max)bad(`${name}は${max.toLocaleString('ja-JP')}以下で入れてください`);
+  return n;
+}
+const DAY=864e5,utc=(y,m,d)=>Date.UTC(y,m-1,d),last=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
+function date(s,name){
+  const t=Z(s).replace(/\s/g,'');if(!t)bad(name+'を入れてください');
+  let m=/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?$/.exec(t),y;
+  if(m)y=+m[1];
+  else if((m=/^(?:令和|[Rr])(\d{1,2}|元)[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?$/.exec(t)))y=2018+(m[1]==='元'?1:+m[1]);
+  else bad(name+'は 2026/10/1 か 令和8年10月1日 の形で入れてください');
+  const mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>last(y,mo))bad(name+'は実在しない日付です');
+  return utc(y,mo,d);
+}
+// exact division of whole numbers below 2^53
+function div(n,d,how){const r=n%d,q=(n-r)/d;return how==='up'?q+(r?1:0):how==='round'?q+(r*2>=d?1:0):q}
+const yen=n=>n.toLocaleString('ja-JP'),pct=(a,b,minus)=>{const v=div(Math.round(a*100)*1000,Math.round(b*100),'round')/10;return(minus&&v?'-':'')+v.toFixed(1)+'%'};
+const fix=(n,d)=>Number((n+Number.EPSILON*Math.max(1,n)).toFixed(d)).toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+const up=n=>Math.ceil(n-1e-9*Math.max(1,n))||0; // never "-0"
+const HOW={id:'how',name:'1円未満の端数',list:[['down','切り捨て'],['round','四捨五入'],['up','切り上げ']]};
+const each=f=>(rows,o)=>rows.map(r=>{try{return f(r,o||{})}catch(e){if(e instanceof Bad)return{err:e.message};throw e}});
+
+// ---- the transitional rate for purchases from unregistered sellers, by the day of the purchase
+const STEPS=[[utc(2023,10,1),80],[utc(2026,10,1),70],[utc(2028,10,1),50],[utc(2030,10,1),30],[utc(2031,10,1),0]];
+function keika(r,o){
+  const t=date(r[0],'仕入日'),gross=num(r[1],'税込金額',{unit:'円'}),rate=num(r[2],'税率',{unit:'%'});
+  if(rate!==10&&rate!==8)bad('税率は10か8です');
+  if(t<STEPS[0][0])bad('2023年10月1日より前は、この経過措置の対象期間ではありません');
+  const p=STEPS.filter(s=>s[0]<=t).pop()[1],tax=div(gross*rate,100+rate,o.how),ok=div(tax*p,100,o.how);
+  return[p+'%',yen(tax),yen(ok),yen(tax-ok),yen(gross-ok)];
+}
+
+// ---- withholding on fees
+const held=a=>a<=1e6?div(a*1021,10000):div((a-1e6)*2042,10000)+102100;
+function fee(a,o){const tax=o.vat==='none'?0:div(a,10),w=held(o.base==='gross'?a+tax:a);return{a,tax,w,net:a+tax-w}}
+function gensen(r,o){
+  const n=num(r[0],o.from==='net'?'手取り':'報酬',{unit:'円',max:1e10,min:1});
+  let f;
+  if(o.from!=='net')f=fee(n,o);
+  else{ // the net rises with the fee except for one-yen steps, so look closely around the crossing
+    let lo=0,hi=n*2+100;while(lo<hi){const m=Math.floor((lo+hi)/2);if(fee(m,o).net<n)lo=m+1;else hi=m}
+    for(let a=Math.max(1,lo-30);a<=lo+30;a++){const x=fee(a,o);if(!f||Math.abs(x.net-n)<Math.abs(f.net-n))f=x}
+  }
+  return[yen(f.a),yen(f.tax),yen(f.w),yen(f.net),o.from==='net'&&f.net!==n?`手取りがちょうど${yen(n)}円になる金額はありません`:''];
+}
+
+// ---- closing day and payment day
+const clip=(y,m,d)=>{const x=new Date(Date.UTC(y,m-1,1)),Y=x.getUTCFullYear(),M=x.getUTCMonth()+1;return utc(Y,M,Math.min(d,last(Y,M)))};
+function twoMonths(t){ // the last day still inside two months, counting the first day
+  const x=new Date(t),y=x.getUTCFullYear(),m=x.getUTCMonth()+3,d=x.getUTCDate(),e=clip(y,m,31);
+  return new Date(e).getUTCDate()<d?e:clip(y,m,d)-DAY;
+}
+const show=t=>{const x=new Date(t);return`${x.getUTCFullYear()}/${x.getUTCMonth()+1}/${x.getUTCDate()}`};
+const dayOf=(s,name,max)=>/^(月?末日?)$/.test(Z(s))?31:num(s,name,{min:1,max,unit:'日'});
+const MONTHS={'当月':0,'翌月':1,'翌々月':2};
+function site(r,o){
+  const c=/^(月?末日?)$/.test(Z(r[0]))?31:num(r[0],'締め日（1〜28か末）',{min:1,max:28,unit:'日'});
+  const w=Z(r[1]),n=Object.hasOwn(MONTHS,w)?MONTHS[w]:num(w,'支払月（当月・翌月・翌々月か、何か月後の数字）',{max:12,unit:'か月後|ヶ月後'});
+  const p=dayOf(r[2],'支払日',31),y=num(o.year,'年',{min:2000,max:2100});
+  let min=1/0,max=0,most=0,first,paid,two=true;
+  for(let m=1;m<=12;m++){
+    const close=clip(y,m,c),from=clip(y,m-1,c)+DAY,pay=clip(y,m+n,p);
+    if(pay<close)bad('支払日が締め日より前になります');
+    const a=(pay-close)/DAY,b=(pay-from)/DAY+1;
+    min=Math.min(min,a);max=Math.max(max,a);if(b>most){most=b;first=from;paid=pay}
+    if(pay>twoMonths(from))two=false;
+  }
+  return[min===max?min+'日':`${min}〜${max}日`,most+'日',`${show(first)} 受領 → ${show(paid)} 支払`,most<=60?'60日以内':two?'60日超・2か月以内':'2か月超'];
+}
+
+// ---- GS1 check digits
+const gs1=s=>{let t=0;for(let i=0;i<s.length;i++)t+=+s[s.length-1-i]*(i%2?1:3);return(10-t%10)%10};
+function digits(s,name){
+  const t=Z(s).replace(/-/g,'');if(!t)bad(name+'を入れてください');if(/\s/.test(t))bad(name+'の途中に空白があります。1つの欄に1つだけ入れてください');
+  if(/^\d(\.\d+)?[Ee]\+?\d+$/.test(t))bad('Excelが「4.9E+12」の形に変えています。セルを文字列か数値の表示にして貼り直してください');
+  if(!/^\d+$/.test(t))bad(name+'は数字だけで入れてください');return t;
+}
+// twelve digits that are also a whole, correct UPC: say so instead of guessing in silence
+const UPC='12桁のUPC（または先頭の0が消えたJAN）としても正しい番号です。そうなら「12桁のとき」をUPCに変えてください',both=(s,o)=>s.length===12&&o.twelve!=='upc'&&gs1(s.slice(0,-1))===+s[11];
+const KIND={8:'JAN 8桁',12:'UPC 12桁',13:'JAN 13桁',14:'GTIN-14（ITF）',18:'SSCC 18桁'};
+function jan(r,o){
+  const s=digits(r[0],'コード'),n=s.length,whole=n===12?o.twelve==='upc':n in KIND;
+  if(whole){const d=gs1(s.slice(0,-1)),ok=d===+s[n-1];return[KIND[n],String(d),s.slice(0,-1)+d,ok?'正しい':`違う（末尾は${s[n-1]}ではなく${d}）`]}
+  if(!(n+1 in KIND))bad(`${n}桁のコードには対応していません`);
+  const d=gs1(s);return[KIND[n+1],String(d),s+d,both(s,o)?'末尾を付けました。'+UPC:'末尾を付けました'];
+}
+function itf(r,o){
+  const s=digits(r[0],'JANコード'),i=num(r[1],'インジケータ',{min:1,max:8});let body;
+  if(s.length===12&&o.twelve!=='upc')body=s;
+  else if(s.length===13||s.length===12||s.length===8){
+    if(gs1(s.slice(0,-1))!==+s[s.length-1])bad(`JANコードの末尾が違います（正しくは${gs1(s.slice(0,-1))}）`);
+    body=s.slice(0,-1).padStart(12,'0');
+  }else bad(`JANコードは13桁か8桁です（今は${s.length}桁。先頭の0が消えていないか確かめてください）`);
+  const g=i+body;return[String(gs1(g)),g+gs1(g),both(s,o)?UPC:''];
+}
+
+// ---- parcel volume
+const HEAVY={m280:v=>v/1e6*280,sai8:v=>v/27818*8,air5:v=>v/5000,air6:v=>v/6000};
+function sai(r,o){
+  const q={unit:'cm',min:.1,max:2000,dec:1},a=num(r[0],'縦',q),b=num(r[1],'横',q),c=num(r[2],'高さ',q),n=num(r[3],'個数',{min:1,max:1e5,unit:'個'});
+  const kg=Z(r[4])===''?null:num(r[4],'1個の重さ',{max:1e5,dec:2,unit:'kg'}),v=a*b*c*n,h=HEAVY[o.by||'m280'](v);
+  return[fix(a+b+c,1),fix(v/1e6,3),fix(v/27818,2),fix(h,1),kg===null?'':fix(kg*n,1),kg===null?'':fix(Math.max(h,kg*n),1)+(h>kg*n?'（容積）':'（実重量）')];
+}
+
+// ---- splitting an amount so that the parts add up again
+function anbun(rows,o){
+  let total;const w=rows.map(r=>{try{return Math.round(num(r[1],'比率',{max:1e8,dec:4,unit:'%'})*1e4)}catch(e){if(e instanceof Bad)return e.message;throw e}});
+  try{total=num(o.total,'分ける金額',{unit:'円'})}catch(e){if(e instanceof Bad)return rows.map(()=>({err:e.message}));throw e}
+  if(w.some(x=>typeof x==='string'))return w.map(x=>({err:typeof x==='string'?x:'ほかの行を直すと計算します'}));
+  const sum=w.reduce((a,b)=>a+BigInt(b),0n);if(!sum)return rows.map(()=>({err:'比率の合計が0です'}));
+  const part=w.map(x=>BigInt(total)*BigInt(x)),low=part.map(x=>x/sum),rest=part.map(x=>x%sum);
+  let left=Number(BigInt(total)-low.reduce((a,b)=>a+b,0n));const plus=w.map(()=>0);
+  w.map((_,i)=>i).sort((i,j)=>rest[i]===rest[j]?i-j:rest[i]>rest[j]?-1:1).slice(0,left).forEach(i=>plus[i]=1);
+  return w.map((x,i)=>[(Number((BigInt(x)*20000n+sum)/(2n*sum))/100).toFixed(2)+'%',yen(Number(low[i])+plus[i]),plus[i]?'+1円':'']);
+}
+
+// ---- prices
+const MONEY={unit:'円',max:1e9,dec:2};
+function arari(r){
+  const c=num(r[0],'原価',MONEY),s=num(r[1],'売価',{...MONEY,min:.01}),g=Math.round(s*100-c*100)/100,a=Math.abs(g);
+  return[g.toLocaleString('ja-JP',{maximumFractionDigits:2}),pct(a,s,g<0),pct(c,s),c?pct(a,c,g<0):'—'];
+}
+// a share typed as 0.6 is Excel's 60% without its format; reading it as 0.6% would be wrong by a hundredfold
+function share(s,name,max,dec){const n=num(s,name,{unit:'%',max,dec:Math.max(dec,4)});if(n>0&&n<1&&!Z(s).endsWith('%'))bad(`${name}は%で入れてください（0.6 ではなく 60）`);return num(s,name,{unit:'%',max,dec})}
+function kake(r,o){
+  const p=num(r[0],'上代',MONEY),g=/^(.*?)(掛け?|がけ)$/.exec(Z(r[1])),k=g?num(g[1],'掛け率（◯掛）',{max:10,dec:3})*10:share(r[1],'掛け率',100,2),n=num(r[2],'数量',{min:1,max:1e5,unit:'個'});
+  const one=div(Math.round(p*100)*Math.round(k*100),1e6,o.how),sum=one*n;
+  if(sum>1e12)bad('金額が大きすぎます');return[yen(one),yen(sum),yen(sum+div(sum*Number(o.tax||10),100,o.how))];
+}
+function uri(r,o){
+  const c=num(r[0],'原価',MONEY),g=share(r[1],'目標の粗利率',99,1),u=Number(o.unit||1);
+  const s=div(Math.round(c*100)*10,(1000-Math.round(g*10))*u,'up')*u;
+  if(!s)bad('原価を入れてください');return[yen(s),(s-c).toLocaleString('ja-JP',{maximumFractionDigits:2}),pct(s-c,s),yen(s+div(s*Number(o.tax||10),100))];
+}
+
+// ---- stock
+const SAFE={90:1.28,95:1.65,97.5:1.96,99:2.33,99.9:3.09};
+function zaiko(r,o){
+  const d=num(r[1],'1日の平均出荷数',{max:1e7,dec:2}),s=num(r[2],'標準偏差',{max:1e7,dec:2}),l=num(r[3],'リードタイム',{min:0,max:730,dec:1,unit:'日'}),g=num(o.gap,'発注の間隔',{max:365,unit:'日'});
+  const safe=up(SAFE[o.rate||95]*s*Math.sqrt(l+g));return[yen(safe),yen(up(d*(l+g)+safe))];
+}
+
+const TWELVE={id:'twelve',name:'12桁のとき',list:[['jan','JANの末尾がないもの'],['upc','UPC（末尾まである）']]};
+const TAX={id:'tax',name:'消費税',list:[['10','10%'],['8','8%']]};
+const T={
+  keika:{cols:['仕入日','税込金額','税率'],opts:[HOW],outs:['控除割合','消費税相当額','控除できる額','控除できない額','控除後の仕入額'],run:each(keika)},
+  gensen:{cols:['金額'],opts:[{id:'from',name:'入れる金額',list:[['fee','報酬（税抜）'],['net','手取り（逆算する）']]},{id:'vat',name:'消費税',list:[['10','10%を足す'],['none','足さない']]},{id:'base',name:'源泉徴収の対象',list:[['fee','税抜の報酬だけ'],['gross','消費税を含む額']]}],outs:['報酬（税抜）','消費税','源泉徴収税額','手取り','注意'],run:each(gensen)},
+  site:{cols:['締め日','支払月','支払日'],opts:[{id:'year',name:'計算する年',value:'2027'}],outs:['締め日から支払日まで','受領日から最長（受領日を1日目）','最長になる例','日数の区分'],run:each(site)},
+  jan:{cols:['コード'],opts:[TWELVE],outs:['種類','チェックデジット','完成したコード','確認'],run:each(jan),text:true},
+  itf:{cols:['JANコード','インジケータ'],opts:[TWELVE],outs:['チェックデジット','ITFコード（GTIN-14）','注意'],run:each(itf),text:true},
+  sai:{cols:['縦cm','横cm','高さcm','個数','1個の重さkg'],opts:[{id:'by',name:'重さへの換算',list:[['m280','1m³＝280kg'],['sai8','1才＝8kg'],['air5','cm³÷5,000（航空便など）'],['air6','cm³÷6,000（航空便など）']]}],outs:['3辺の合計cm','容積m³','才数','容積重量kg','実重量kg','重い方kg'],run:each(sai),sum:[1,2,3,4]},
+  anbun:{cols:['分ける先','比率'],opts:[{id:'total',name:'分ける金額（円）',value:'100000'}],outs:['割合','按分額','端数の調整'],run:anbun,sum:[1]},
+  arari:{cols:['原価','売価'],opts:[],outs:['粗利','粗利率','原価率','上乗せ率'],run:each(arari)},
+  kake:{cols:['上代','掛け率%','数量'],opts:[HOW,TAX],outs:['下代（1個）','金額（税抜）','金額（税込）'],run:each(kake),sum:[1,2]},
+  uri:{cols:['原価','目標の粗利率%'],opts:[{id:'unit',name:'売価の単位',list:[['1','1円'],['10','10円に切り上げ'],['100','100円に切り上げ']]},TAX],outs:['売価（税抜）','粗利','実際の粗利率','売価（税込）'],run:each(uri)},
+  zaiko:{cols:['商品','1日の平均出荷数','1日の標準偏差','リードタイム（日）'],opts:[{id:'rate',name:'欠品しない確率の目安',list:[['95','95%'],['90','90%'],['97.5','97.5%'],['99','99%'],['99.9','99.9%']]},{id:'gap',name:'発注の間隔（日。都度なら0）',value:'0'}],outs:['安全在庫','発注点'],run:each(zaiko)}
+};
+// totals over the rows that worked
+function total(tool,res){if(!tool.sum)return null;return tool.outs.map((_,i)=>{if(!tool.sum.includes(i))return'';const v=res.filter(Array.isArray).map(r=>r[i]).filter(Boolean),d=Math.max(0,...v.map(x=>(x.split('.')[1]||'').length));return v.length?fix(v.reduce((a,x)=>a+Number(x.replace(/,/g,'')),0),d):''})}
+// what a spreadsheet puts on the clipboard: tabs, lines, and "..." around a cell that holds a line break
+function cells(s){
+  const out=[[]];let i=0;s=s.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+  for(;;){let v;const q=s[i]==='"'&&/^"((?:[^"]|"")*)"(?=[\t\n]|$)/.exec(s.slice(i));
+    if(q){v=q[1].replace(/""/g,'"');i+=q[0].length}else{const e=s.slice(i).search(/[\t\n]/);v=e<0?s.slice(i):s.slice(i,i+e);i+=v.length}
+    out[out.length-1].push(v.replace(/\s+/g,' ').trim());
+    if(i>=s.length)return out;if(s[i++]==='\n')out.push([])}
+}
+// rows: {v:[...], eg:true while it is still our example}. Examples never stay beside pasted data.
+function paste(rows,cols,r0,c0,text,max){
+  const lines=cells(text),head=lines.length>1&&lines[0].some(x=>cols.includes(x));if(head)lines.shift();
+  const out=rows.map(r=>r.eg?{v:cols.map(()=>'')}:{v:[...r.v]}),fit=lines.slice(0,max-r0),room=cols.length-c0;
+  fit.forEach((l,i)=>{while(out.length<=r0+i)out.push({v:cols.map(()=>'')});l.slice(0,room).forEach((x,j)=>{out[r0+i].v[c0+j]=x})});
+  return{rows:out,head,put:fit.length,cut:lines.length-fit.length,wide:lines.some(l=>l.slice(room).some(Boolean)),cleared:rows.some(r=>r.eg)};
+}
+// one line for each line of the table, empty ones too, so that it can be pasted back beside the original
+function copy(tool,rows,res){
+  let n=rows.length;while(n&&!res[n-1])n--;const q=x=>x.replace(/\s+/g,' ');
+  return[[...tool.cols,...tool.outs],...rows.slice(0,n).map((r,i)=>res[i]?[...r.v.map(q),...(Array.isArray(res[i])?res[i]:[res[i].err])]:[''])].map(l=>l.join('\t')).join('\n');
+}
+function defaults(t){const o={};for(const x of t.opts)o[x.id]=x.list?x.list[0][0]:x.value;return o}
+const api={T,cells,paste,copy,total,defaults,gs1,twoMonths};
+if(typeof module!=='undefined')module.exports=api;else root.Calc=api;
+})(this);
+</script><script>'use strict';
+(()=>{
+const box=document.getElementById('tool'),id=box.dataset.id,t=Calc.T[id],MAX=1000,body=box.querySelector('tbody'),foot=box.querySelector('tfoot'),say=box.querySelector('.say');
+const start=JSON.parse(box.dataset.rows);let rows=start.map(r=>({v:t.cols.map((_,j)=>r[j]||''),eg:true})),res=[],timer;
+const opts=()=>Object.fromEntries([...box.querySelectorAll('[data-opt]')].map(e=>[e.dataset.opt,e.value]));
+const blank=()=>({v:t.cols.map(()=>'')}),used=r=>r.v.some(x=>x.trim());
+function calc(){
+  const live=rows.filter(used),got=t.run(live.map(r=>r.v),opts());let k=0;res=rows.map(r=>used(r)?got[k++]:null);
+  [...body.rows].forEach((tr,i)=>{const r=res[i],bad=r&&r.err;tr.classList.toggle('bad',!!bad);
+    tr.querySelectorAll('output').forEach((o,j)=>{o.textContent=Array.isArray(r)?r[j]:'';});tr.querySelector('.err').textContent=bad?r.err:''});
+  const sum=Calc.total(t,got);foot.hidden=!sum||live.length<2;
+  if(sum){const bads=got.filter(r=>r.err).length;foot.innerHTML='';const tr=foot.insertRow(),th=document.createElement('th');th.colSpan=t.cols.length+1;th.textContent=bads?`合計（計算できない${bads}行を除く）`:'合計';tr.append(th);sum.forEach((x,i)=>{const td=tr.insertCell();td.textContent=x;td.dataset.name=t.outs[i]});tr.insertCell()}
+}
+function draw(focus){
+  body.textContent='';
+  rows.forEach((r,i)=>{const tr=body.insertRow(),n=document.createElement('th');n.scope='row';n.textContent=r.eg?'例':i+1;tr.append(n);
+    t.cols.forEach((c,j)=>{const x=document.createElement('input');x.value=r.v[j];x.setAttribute('aria-label',`${i+1}行目 ${c}`);x.dataset.r=i;x.dataset.c=j;x.autocomplete='off';const td=tr.insertCell();td.dataset.name=c;td.append(x)});
+    t.outs.forEach(o=>{const td=tr.insertCell();td.dataset.name=o;td.className='out';td.append(document.createElement('output'))});
+    const e=tr.insertCell();e.className='err'});
+  calc();if(focus){const x=body.querySelector(`[data-r="${focus[0]}"][data-c="${focus[1]}"]`);if(x)x.focus()}
+}
+body.addEventListener('input',e=>{const x=e.target;const r=rows[x.dataset.r];r.v[x.dataset.c]=x.value;if(r.eg){r.eg=false;x.closest('tr').firstChild.textContent=+x.dataset.r+1}clearTimeout(timer);timer=setTimeout(calc,60)});
+body.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const r=+e.target.dataset.r+1;if(r===rows.length&&rows.length<MAX){rows.push(blank());draw([r,0])}else{const x=body.querySelector(`[data-r="${r}"][data-c="${e.target.dataset.c}"]`);if(x)x.focus()}});
+body.addEventListener('paste',e=>{
+  const s=e.clipboardData.getData('text');if(!/[\t\n\r]/.test(s.replace(/[\r\n]+$/,'')))return; // one cell: let the browser do it
+  e.preventDefault();const r=+e.target.dataset.r,c=+e.target.dataset.c,p=Calc.paste(rows,t.cols,r,c,s,MAX);rows=p.rows;draw([r,c]);
+  say.textContent=`${p.head?'見出しの行を除き、':''}${p.put}行を貼り付けました。${p.cleared?'例は消しました。':''}${p.cut?`${MAX}行を超えた${p.cut}行は入っていません。`:''}${p.wide?'右にはみ出した列は入っていません。':''}`;
+});
+box.querySelectorAll('[data-opt]').forEach(e=>e.addEventListener('input',calc));
+box.addEventListener('click',async e=>{
+  const a=e.target.dataset.act;if(!a)return;
+  if(a==='add'){if(rows.length>=MAX){say.textContent=`${MAX}行までです。`;return}rows.push(blank());draw([rows.length-1,0])}
+  if(a==='clear'){const old=rows;rows=[blank(),blank(),blank()];draw([0,0]);say.textContent='空にしました。';const u=document.createElement('button');u.type='button';u.textContent='元に戻す';u.onclick=()=>{rows=old;draw();say.textContent='元に戻しました。'};say.append(' ',u)}
+  if(a==='copy'){
+    clearTimeout(timer);calc();const text=Calc.copy(t,rows,res);
+    const note=t.text?'Excelでは、貼る列を先に「文字列」にすると桁が崩れません。':'Excelにそのまま貼れます。';
+    try{await navigator.clipboard.writeText(text);say.textContent=`${res.filter(Boolean).length}行をコピーしました。${note}`}
+    catch(_){const x=document.createElement('textarea');x.value=text;x.rows=5;x.setAttribute('aria-label','結果');say.textContent='自動でコピーできませんでした。下を選んでコピーしてください。';say.append(x);x.select()}
+  }
+});
+draw();box.classList.add('on');
+})();
+</script></body></html>
