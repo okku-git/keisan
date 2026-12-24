@@ -18,6 +18,7 @@ footer{margin-top:56px;padding-bottom:32px;border-top:3px double var(--line);fon
 @media(max-width:640px){.work,.work tbody,.work tfoot{display:block}.work thead{display:none}.work tbody tr{display:block;border:1px solid var(--line);margin-bottom:14px}.work tbody th{display:block;text-align:left;border:0}
 .work tbody td,.work tbody td:not(.out):not(.err){display:grid;grid-template-columns:11em 1fr;align-items:center;gap:8px;border:0;border-top:1px solid var(--line);padding:4px 10px;white-space:normal}.work tbody td::before{content:attr(data-name);text-align:left;font-size:.82rem;color:var(--soft)}
 .work tbody .err{display:block;border:0;padding:0 10px}.work tbody .err:not(:empty){padding:6px 10px}.work tbody .err::before{content:none}.work tbody input{min-width:0}.work tfoot tr{display:block}.work tfoot th,.work tfoot td{display:block;text-align:right}.work tfoot td:empty{display:none}.work tfoot td::before{content:attr(data-name) '　';color:var(--soft);font-size:.82rem}}
+.fig svg{width:100%;max-width:340px;height:auto;display:block}.fig p{margin:4px 0 0;font-size:.9em}
 </style></head><body><header><a href="index.html">経理と出荷の計算表</a></header><main><h1>報酬の源泉徴収と手取りからの逆算</h1><p class="lead">原稿料・デザイン料・士業への報酬などの源泉徴収税額を計算します。手取りをちょうどの額にしたいときは、報酬を逆算できます。</p>
 <section id="tool" data-id="gensen" data-rows="[[&quot;100,000&quot;],[&quot;300,000&quot;],[&quot;1,500,000&quot;]]"><noscript><p>計算にはJavaScriptが必要です。下の早見表はそのまま読めます。</p></noscript><div class="opts"><label>入れる金額<select data-opt="from"><option value="fee">報酬（税抜）</option><option value="net">手取り（逆算する）</option></select></label><label>消費税<select data-opt="vat"><option value="10">10%を足す</option><option value="none">足さない</option></select></label><label>源泉徴収の対象<select data-opt="base"><option value="fee">税抜の報酬だけ</option><option value="gross">消費税を含む額</option></select></label></div><p class="tip">例が入っています。Excelの範囲をコピーして左上の欄に貼り付けると、例は消えて入れ替わります。</p><div class="scroll"><table class="work"><thead><tr><th scope="col">行</th><th scope="col">金額</th><th scope="col" class="out">報酬（税抜）</th><th scope="col" class="out">消費税</th><th scope="col" class="out">源泉徴収税額</th><th scope="col" class="out">手取り</th><th scope="col" class="out">注意</th><td></td></tr></thead><tbody></tbody><tfoot hidden></tfoot></table></div><div class="acts"><button type="button" data-act="copy" class="main">結果をコピー</button><button type="button" data-act="add">行を足す</button><button type="button" data-act="clear">空にする</button></div><div class="say" role="status"></div></section>
 <h2>早見表</h2><div class="scroll" tabindex="0" role="region" aria-label="早見表"><table class="ref"><caption>報酬（税抜）ごとの源泉徴収税額と手取り（消費税10%、源泉徴収は税抜額が対象）</caption><thead><tr><th scope="col">金額</th><th scope="col">報酬（税抜）</th><th scope="col">消費税</th><th scope="col">源泉徴収税額</th><th scope="col">手取り</th></tr></thead><tbody><tr><td>10,000</td><td class="out">10,000</td><td class="out">1,000</td><td class="out">1,021</td><td class="out">9,979</td></tr><tr><td>30,000</td><td class="out">30,000</td><td class="out">3,000</td><td class="out">3,063</td><td class="out">29,937</td></tr><tr><td>50,000</td><td class="out">50,000</td><td class="out">5,000</td><td class="out">5,105</td><td class="out">49,895</td></tr><tr><td>100,000</td><td class="out">100,000</td><td class="out">10,000</td><td class="out">10,210</td><td class="out">99,790</td></tr><tr><td>200,000</td><td class="out">200,000</td><td class="out">20,000</td><td class="out">20,420</td><td class="out">199,580</td></tr><tr><td>300,000</td><td class="out">300,000</td><td class="out">30,000</td><td class="out">30,630</td><td class="out">299,370</td></tr><tr><td>500,000</td><td class="out">500,000</td><td class="out">50,000</td><td class="out">51,050</td><td class="out">498,950</td></tr><tr><td>1,000,000</td><td class="out">1,000,000</td><td class="out">100,000</td><td class="out">102,100</td><td class="out">997,900</td></tr><tr><td>2,000,000</td><td class="out">2,000,000</td><td class="out">200,000</td><td class="out">306,300</td><td class="out">1,893,700</td></tr></tbody></table></div><h2>計算のしかた</h2><ul><li>100万円以下：対象額 × 10.21%</li><li>100万円を超える：（対象額 − 100万円）× 20.42% ＋ 102,100円</li><li>1円未満は切り捨てます。消費税の1円未満も切り捨てています。</li><li>手取り ＝ 報酬 ＋ 消費税 − 源泉徴収税額</li></ul><h2>使う前に</h2><ul><li>司法書士・土地家屋調査士（1回1万円の控除がある）、外交員、ホステスなど、別の式を使う報酬には使えません。</li><li>消費税を除いた額を対象にできるのは、請求書などで報酬と消費税が分けて書かれている場合です。</li><li>1行を1回の支払いとして計算します。</li></ul><h2>元の資料</h2><ul><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm">国税庁 No.2795 原稿料や講演料等</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2798.htm">国税庁 No.2798 弁護士や税理士等</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm">国税庁 No.2792（消費税の扱い）</a></li></ul><p class="day">資料の確認：2026年12月24日</p><h2>関連する計算</h2><ul><li><a href="keika.html">インボイス経過措置の控除額（80・70・50・30%）</a></li><li><a href="anbun.html">端数が合う按分</a></li></ul></main><footer><p>入れた内容はこのページの中だけで計算し、外に送りません。ページを閉じると消えます。</p><p>計算と文章は生成AIを使って作り、計算は自動の試験で確かめています。国税庁の計算例（150万円で204,200円）と一致します。税理士などの専門家の確認は受けていません。大事な金額は、元の資料でも確かめてください。</p><p>作成：okku-lab</p></footer><script>'use strict';
@@ -180,9 +181,134 @@ function zaiko(r,o){
   const safe=up(SAFE[o.rate||95]*s*Math.sqrt(l+g));return[yen(safe),yen(up(d*(l+g)+safe))];
 }
 
+// ---- stamp duty: [no more than, yen] in order; the last one has no ceiling
+const M=1e4,OKU=1e8,DEED=[[5e8,1e5],[1e9,2e5],[5e9,4e5],[1/0,6e5]],BILL=[[1e6,200],[2e6,400],[3e6,600],[5e6,1000],[1e7,2000],[2e7,4000],[3e7,6000],[5e7,1e4],[1e8,2e4],[2e8,4e4],[3e8,6e4],[5e8,1e5],[1e9,15e4],[1/0,2e5]];
+const CUT=[[1e7,5000],[5e7,1e4],[1e8,3e4],[5e8,6e4],[1e9,16e4],[5e9,32e4],[1/0,48e4]],CUT_END=utc(2027,3,31);
+const ONE=[[1e5,200],[5e5,400],[1e6,1000],[5e6,2000],[1e7,1e4],[5e7,2e4],[1e8,6e4],...DEED],TWO=[[1e6,200],[2e6,400],[3e6,1000],[5e6,2000],[1e7,1e4],[5e7,2e4],[1e8,6e4],...DEED];
+// Only these exact names count, with or without the ending. Guessing from a part of the name gives a believable wrong amount.
+const PAPER=[
+  {is:'領収 領収証 レシート 受取 代金領収 売上代金の領収 売上代金の受取 商品代金の領収',no:'第17号の1',free:5e4,to:BILL,say:'営業に関しない受取書は非課税です'},
+  {is:'売上代金以外の領収 売上代金以外の受取 '+'借入金 保険金 損害賠償金 補償金 返還金 保証金 敷金'.split(' ').map(x=>x+'の領収 '+x+'の受取').join(' '),no:'第17号の2',free:5e4,to:[[1/0,200]],say:'営業に関しない受取書は非課税です'},
+  {is:'手形 約束手形 為替手形',no:'第3号',free:1e5,to:BILL,none:0},
+  {is:'基本 取引基本 売買取引基本 継続的取引基本 特約店 代理店',no:'第7号',flat:4000,say:'契約期間が3か月以内で、更新の定めがないものは除きます'},
+  {is:'定款',no:'第6号',flat:4e4,say:'会社を設立するときの原本だけです'},{is:'合併 吸収分割 新設分割計画',no:'第5号',flat:4e4},{is:'保証 債務保証 連帯保証',no:'第13号',flat:200,say:'元の契約書に書き足した保証と、身元保証は除きます'},
+  {is:'債権譲渡 債務引受',no:'第15号',free:M,to:[[1/0,200]]},
+  {is:'建設工事 建設工事請負 工事請負 建築工事請負 建物建築工事請負 工事注文請',no:'第2号',free:M,to:TWO,cut:[[1e6,0],[2e6,200],[3e6,500],[5e6,1000],...CUT]},
+  {is:'請負 広告 設計 設計請負 製作請負 加工請負 物品加工注文請 請負金額変更',no:'第2号',free:M,to:TWO},
+  {is:'不動産売買 土地売買 建物売買 土地建物売買 不動産譲渡 不動産交換 不動産売渡証',no:'第1号の1',free:M,to:ONE,cut:[[1e5,0],[5e5,200],[1e6,500],[5e6,1000],...CUT]},
+  {is:'消費貸借 金銭消費貸借 借用 借用証 金銭借用 金銭借用証 運送 貨物運送 貨物運送引受 土地賃貸借 借地権設定 借地権譲渡 営業譲渡 事業譲渡',no:'第1号',free:M,to:ONE}];
+const NAMES=new Map(PAPER.flatMap(p=>p.is.split(' ').map(x=>[x,p])));
+const step=(t,n)=>t.find(x=>n<=x[0])[1];
+function inshi(r){
+  const w=Z(r[0]).replace(/\s/g,'');if(!w)bad('文書の種類を入れてください');
+  const p=NAMES.get(w)||NAMES.get(w.replace(/(契約書|契約|書)$/,''));
+  if(!p)bad(/委託/.test(w)?'業務委託契約書は中身で変わります。「請負」か「基本契約」のどちらに当たるかを確かめて入れてください':/賃貸/.test(w)?'建物などの賃貸借契約書は、印紙税の一覧表に載っていません。土地だけなら「土地賃貸借」と入れてください':/売買/.test(w)?'物の売買契約書は扱いません。不動産なら「不動産売買」、続く取引の決まりなら「基本契約」と入れてください':'この名前では決められません。下の「使える名前」のとおりに入れてください');
+  if(p.flat)return[yen(p.flat),yen(p.flat),p.no,p.say||'金額に関係なく同じ税額です'];
+  const a=Z(r[1]).replace(/\s/g,'');if(!a)bad('金額を入れてください。書いていない文書は「記載なし」と入れてください');
+  if(/^(記載)?(なし|無し|無)$/.test(a))return p.none===0?['0','0',p.no,'金額のない手形は非課税です。金額を書き足した人が納めます']:['200','200',p.no,'金額の記載がないもの'];
+  const n=num(a,'金額',{unit:'円',max:1e12,min:1});if(n<p.free)return['0','0',p.no,`非課税（${p.free/M}万円未満）`];
+  const full=step(p.to,n);if(!p.cut)return[yen(full),yen(full),p.no,p.say||''];
+  const day=Z(r[2])?date(r[2],'作成日'):null;if(day!==null&&day<utc(2014,4,1))bad('作成日は2014年4月1日以後で入れてください');
+  const c=step(p.cut,n);if(!c)return[yen(full),yen(full),p.no,'軽減の対象になる金額ではありません'];
+  return day!==null&&day>CUT_END?[yen(full),yen(full),p.no,'軽減は2027年3月31日作成分まで。延長されるかは未確認です']:[yen(c),yen(full),p.no,day===null?'軽減後の税額（2027年3月31日までに作る場合）':'軽減後の税額'];
+}
+
+// ---- national holidays, as published by the Cabinet Office (2027 is the last year announced)
+const HOL={2024:'0101 0108 0211 0212 0223 0320 0429 0503 0504 0505 0506 0715 0811 0812 0916 0922 0923 1014 1103 1104 1123',
+  2025:'0101 0113 0211 0223 0224 0320 0429 0503 0504 0505 0506 0721 0811 0915 0923 1013 1103 1123 1124',
+  2026:'0101 0112 0211 0223 0320 0429 0503 0504 0505 0506 0720 0811 0921 0922 0923 1012 1103 1123',
+  2027:'0101 0111 0211 0223 0321 0322 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123'};
+const RED=new Set(Object.entries(HOL).flatMap(([y,s])=>s.split(' ').map(d=>utc(+y,+d.slice(0,2),+d.slice(2))))),FROM=utc(2024,1,1),TILL=utc(2027,12,31);
+const wd=t=>new Date(t).getUTCDay(),week=t=>'日月火水木金土'[wd(t)];
+function closed(text){ // "12/29-1/3, 8/13" every year, or whole dates once
+  const out=[];
+  for(const part of Z(text).split(/[,、\s]+/).filter(Boolean)){
+    const e=part.split(/[~〜]|-(?=\d+\/|\d{4}\/)/),q=e.map(x=>/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})$/.exec(x));
+    if(e.length>2||q.some(x=>!x)||q.length===2&&!q[0][1]!==!q[1][1])bad('会社の休みは「12/29-1/3, 8/13」の形で入れてください');
+    if(q.some(x=>+x[2]<1||+x[2]>12||+x[3]<1||+x[3]>last(x[1]?+x[1]:2024,+x[2])))bad('会社の休みに実在しない日付があります');
+    const[a,b]=[q[0],q[1]||q[0]];
+    if(a[1]){const s=utc(+a[1],+a[2],+a[3]),f=utc(+b[1],+b[2],+b[3]);if(f<s)bad('会社の休みの終わりが始まりより前です');out.push([s,f])}
+    else for(let y=2023;y<=2027;y++){const s=utc(y,+a[2],Math.min(+a[3],last(y,+a[2])));let f=utc(y,+b[2],Math.min(+b[3],last(y,+b[2])));if(f<s)f=utc(y+1,+b[2],Math.min(+b[3],last(y+1,+b[2])));if(f-s>90*DAY)bad('会社の休みが90日を超えています。始まりと終わりの順を確かめてください');out.push([s,f])}
+  }
+  return t=>out.some(([s,f])=>s<=t&&t<=f);
+}
+function eigyo(rows,o){
+  let shut,fail;try{shut=closed(o.shut)}catch(e){if(!(e instanceof Bad))throw e;fail=e.message}
+  const rest=o.rest||'both',off=t=>(wd(t)===0&&rest!=='hol')||(wd(t)===6&&rest==='both')||RED.has(t)||shut(t);
+  const inside=t=>{if(t<FROM||t>TILL)bad('祝日が分かる2024年から2027年までで計算します。2028年の祝日はまだ発表されていません')};
+  return each(r=>{
+    if(fail)bad(fail);const a=date(r[0],'始まりの日');inside(a);const v=Z(r[1]);if(!v)bad('営業日数か、終わりの日を入れてください');
+    const same=o.count==='same',out=(t,n)=>[n,`${show(t)}（${week(t)}）`,String(Math.abs(t-a)/DAY),String([...RED].filter(x=>x>=Math.min(a,t)&&x<=Math.max(a,t)&&wd(x)%6).length)];
+    if(/[\/年.]|\d-\d/.test(v)){const b=date(v,'終わりの日');inside(b);if(b<a)bad('終わりの日が始まりの日より前です');let n=0;for(let t=same?a:a+DAY;t<=b;t+=DAY)if(!off(t))n++;return out(b,n+'営業日')}
+    const n=num(v,'営業日数',{min:-500,max:500,unit:'営業日|日'}),dir=n<0?-DAY:DAY;let left=Math.abs(n),t=a;
+    if(!left)bad('営業日数は1以上か、-1以下で入れてください');
+    if(same&&!off(t))left--;while(left){t+=dir;inside(t);if(!off(t))left--}
+    return out(t,`${n}営業日`);
+  })(rows,o);
+}
+
+// ---- national tax paid late: yearly rates in tenths of a percent, [first two months, after that]
+const LATE={2014:[29,92],2015:[28,91],2016:[28,91],2017:[27,90],2018:[26,89],2019:[26,89],2020:[26,89],2021:[25,88],2022:[24,87],2023:[24,87],2024:[24,87],2025:[24,87],2026:[28,91],2027:[32,95]};
+const lateSum=(base,days)=>Object.entries(days).reduce((s,[r,d])=>s+Number(BigInt(base)*BigInt(d)*BigInt(r)/365000n),0); // days at one rate go together, then the yen is cut
+function entai(r,o){
+  const tax=num(r[0],'納める税額',{unit:'円',max:1e12}),due=date(r[1],'法定納期限'),paid=date(r[2],'納付日'),filed=Z(r[3])?date(r[3],'申告日'):null;
+  if(due<utc(2014,1,1))bad('法定納期限は2014年1月1日以後で入れてください');if(paid>utc(2027,12,31))bad('2028年からの割合はまだ決まっていません。納付日は2027年12月31日までで入れてください');
+  if(filed!==null&&filed<=due)bad('申告日は、期限後申告か修正申告をした日だけを入れてください（期限内なら空のまま）');if(filed!==null&&filed>paid)bad('申告日が納付日より後です。申告より先に納めた場合には使えません');
+  const rest=t=>{const x=new Date(t),m=x.getUTCMonth()+1,d=x.getUTCDate();return wd(t)%6===0||RED.has(t)||(m===12&&d>=29)||(m===1&&d<=3)};
+  if(rest(due)){let t=due;while(rest(t))t+=DAY;bad(`${show(due)}（${week(due)}）は税務署の休みの日なので、期限は次の開庁日に延びます。法定納期限に ${show(t)} と入れてください`)}
+  const base=tax-tax%M,limit=twoMonths((filed===null?due:filed)+DAY);let skip=0,from=0,to=-1;
+  if(filed!==null&&o.kind==='amend'){const x=new Date(due);from=clip(x.getUTCFullYear()+1,x.getUTCMonth()+1,x.getUTCDate())+DAY;to=filed}
+  const low={},high={};let nl=0,nh=0;
+  for(let t=due+DAY;t<=paid;t+=DAY){if(t>=from&&t<=to){skip++;continue}const y=LATE[new Date(t).getUTCFullYear()];if(t<=limit){low[y[0]]=(low[y[0]]||0)+1;nl++}else{high[y[1]]=(high[y[1]]||0)+1;nh++}}
+  const a=lateSum(base,low),b=lateSum(base,high),sum=a+b,due2=sum<1000?0:sum-sum%100,say=[];
+  if(paid<=due)say.push('期限内の納付なので、かかりません');else if(!base)say.push('1万円未満の税額にはかかりません');else if(!due2)say.push('1,000円未満なので、納めなくてよい額です');
+  if(skip)say.push(`${skip}日を計算から除きました（申告期限から1年を過ぎた分）`);if(filed!==null&&o.kind!=='amend'&&filed>clip(new Date(due).getUTCFullYear()+1,new Date(due).getUTCMonth()+1,new Date(due).getUTCDate()))say.push('修正申告なら、上の「申告日を入れた行の扱い」を変えてください（額が下がります）');
+  return[nl+nh+'日',yen(a),yen(b),yen(due2),say.join('。')];
+}
+
+// ---- boxes on a pallet, in millimetres: every way of cutting straight across, then the pinwheel of five blocks on top
+const PAL={t11:[1100,1100],t12:[1200,1000],e1:[1200,800],t9:[900,900]},packed=new Map();
+function layer(L,D,a,b){
+  const key=[L,D,a,b].join();if(packed.has(key))return packed.get(key);
+  const pts=max=>{const s=new Set();for(let i=0;i<=max;i+=a)for(let j=i;j<=max;j+=b)s.add(j);return[...s].sort((x,y)=>x-y)},X=pts(L),Y=pts(D);
+  const snap=(p,v)=>{let l=0,h=p.length-1;while(l<h){const m=l+h+1>>1;if(p[m]<=v)l=m;else h=m-1}return l};
+  const nx=X.length,ny=Y.length,I=nx-1,J=ny-1,f=new Int32Array(nx*ny),how=new Int32Array(nx*ny),at=(i,j)=>i*ny+j; // how: 0, 1 = one block, 2+2c = cut at X[c], 3+2c = cut at Y[c]
+  for(let i=1;i<nx;i++)for(let j=1;j<ny;j++){const x=X[i],y=Y[j],cap=Math.floor(x*y/(a*b)),u=Math.floor(x/b)*Math.floor(y/a);let v=Math.floor(x/a)*Math.floor(y/b),h=0;if(u>v){v=u;h=1}
+    for(let c=1;c<i&&v<cap;c++){const s=f[at(c,j)]+f[at(snap(X,x-X[c]),j)];if(s>v){v=s;h=2+2*c}}
+    for(let c=1;c<j&&v<cap;c++){const s=f[at(i,c)]+f[at(i,snap(Y,y-Y[c]))];if(s>v){v=s;h=3+2*c}}
+    f[at(i,j)]=v;how[at(i,j)]=h}
+  const boxes=[],put=(x0,y0,i,j)=>{if(!f[at(i,j)])return;const h=how[at(i,j)],c=h-2>>1;
+    if(h<2){const[w,d]=h?[b,a]:[a,b];for(let p=0;p<Math.floor(X[i]/w);p++)for(let q=0;q<Math.floor(Y[j]/d);q++)boxes.push([x0+p*w,y0+q*d,w,d])}
+    else if(h%2){put(x0,y0,i,c);put(x0,y0+Y[c],i,snap(Y,Y[j]-Y[c]))}else{put(x0,y0,c,j);put(x0+X[c],y0,snap(X,X[i]-X[c]),j)}};
+  const cap=Math.floor(X[I]*Y[J]/(a*b));let n=f[at(I,J)],five=null;
+  if(n<cap&&nx*ny<=3600){const rx=X.map(x=>snap(X,L-x)),ry=Y.map(y=>snap(Y,D-y));
+    for(let p=1;p<nx&&n<cap;p++)for(let q=p+1;q<nx&&n<cap;q++){const mx=snap(X,X[q]-X[p]);for(let r=1;r<ny;r++)for(let s=r+1;s<ny;s++){
+      const v=f[at(p,s)]+f[at(q,ry[s])]+f[at(rx[p],r)]+f[at(rx[q],ry[r])]+f[at(mx,snap(Y,Y[s]-Y[r]))];if(v>n){n=v;five=[p,q,r,s]}}}}
+  if(five){const[p,q,r,s]=five;put(0,0,p,s);put(0,Y[s],q,snap(Y,D-Y[s]));put(X[p],0,snap(X,L-X[p]),r);put(X[q],Y[r],snap(X,L-X[q]),snap(Y,D-Y[r]));put(X[p],Y[r],snap(X,X[q]-X[p]),snap(Y,Y[s]-Y[r]))}else put(0,0,I,J);
+  if(packed.size>2000)packed.clear();const out={n,boxes};packed.set(key,out);return out;
+}
+const flat=(r,o)=>{const q={unit:'cm',min:5,max:200,dec:1},a=num(r[0],'縦',q),b=num(r[1],'横',q),[L,D]=PAL[o.pal||'t11'];return{a,b,L,D,...layer(L,D,Math.round(Math.max(a,b)*10),Math.round(Math.min(a,b)*10))}};
+function pallet(r,o){
+  const p=flat(r,o),h=num(r[2],'高さ',{unit:'cm',min:1,max:300,dec:1}),kg=Z(r[3])===''?null:num(r[3],'1個の重さ',{min:.01,max:5000,dec:2,unit:'kg'}),want=Z(r[4])===''?null:num(r[4],'数量',{min:1,max:1e7,unit:'個'});
+  const high=num(o.high,'積む高さの上限',{unit:'cm',min:1,max:500,dec:1}),most=num(o.kg,'重さの上限',{unit:'kg',min:1,max:1e4,dec:1});
+  if(!p.n)bad('この箱は、選んだパレットに載りません');const lay=Math.floor(Math.round(high*10)/Math.round(h*10));if(!lay)bad('箱の高さが、積む高さの上限を超えています');
+  const heavy=kg===null?1/0:Math.floor(Math.round(most*100)/Math.round(kg*100));if(!heavy)bad('1個で重さの上限を超えています');
+  const all=Math.min(p.n*lay,heavy),used=Math.ceil(all/p.n);
+  return[yen(p.n),String(used),yen(all),pct(p.n*p.a*p.b*100,p.L*p.D),fix(used*h,1),kg===null?'':fix(all*kg,1),want===null?'':yen(Math.ceil(want/all)),all<p.n*lay?'重さ':'高さ'];
+}
+// one layer seen from above
+function drawPallet(r,o){
+  let p;try{p=flat(r,o)}catch(e){if(e instanceof Bad)return'';throw e}if(!p.n)return'';
+  return`<svg viewBox="-10 -10 ${p.L+20} ${p.D+20}" role="img" aria-label="1段に${p.n}個を並べた図"><rect width="${p.L}" height="${p.D}" fill="#e9dcc3" stroke="#6b5a3c" stroke-width="6"/>${p.boxes.map(([x,y,w,d])=>`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${d-6}" rx="4" fill="${w>=d?'#c79a5b':'#dcb981'}" stroke="#5a4526" stroke-width="3"/>`).join('')}</svg>`;
+}
+
 const TWELVE={id:'twelve',name:'12桁のとき',list:[['jan','JANの末尾がないもの'],['upc','UPC（末尾まである）']]};
 const TAX={id:'tax',name:'消費税',list:[['10','10%'],['8','8%']]};
 const T={
+  inshi:{cols:['文書の種類','金額','作成日（空でも可）'],opts:[],outs:['印紙税額','軽減前の税額','号','注意'],run:each(inshi),sum:[0]},
+  entai:{cols:['納める税額','法定納期限','納付日','申告日（期限後・修正だけ）'],opts:[{id:'kind',name:'申告日を入れた行の扱い',list:[['late','期限後申告'],['amend','修正申告（最初の申告は期限内）']]}],outs:['日数','2か月までの分','2か月を過ぎた分','延滞税額','注意'],run:each(entai),sum:[3]},
+  eigyo:{cols:['始まりの日','営業日数 か 終わりの日'],opts:[{id:'count',name:'数え方',list:[['next','始まりの日の翌日を1日目'],['same','始まりの日を1日目']]},{id:'rest',name:'休み',list:[['both','土日と祝日'],['sun','日曜と祝日'],['hol','祝日だけ']]},{id:'shut',name:'会社の休み（12/29-1/3 の形）',value:'12/29-1/3',wide:true}],outs:['営業日','終わりの日','暦の日数','間にある平日の祝日'],run:eigyo},
+  pallet:{cols:['縦cm','横cm','高さcm','1個の重さkg','数量'],opts:[{id:'pal',name:'パレット',list:[['t11','T11型 1100×1100mm'],['t12','1200×1000mm'],['e1','1200×800mm'],['t9','900×900mm']]},{id:'high',name:'積む高さの上限cm（台を除く）',value:'150'},{id:'kg',name:'荷物の重さの上限kg',value:'1000'}],outs:['1段の個数','段数','1パレットの個数','面積の使用率','積んだ高さcm','荷物の重さkg','必要なパレット','先に届く上限'],run:each(pallet),draw:drawPallet,sum:[6]},
   keika:{cols:['仕入日','税込金額','税率'],opts:[HOW],outs:['控除割合','消費税相当額','控除できる額','控除できない額','控除後の仕入額'],run:each(keika)},
   gensen:{cols:['金額'],opts:[{id:'from',name:'入れる金額',list:[['fee','報酬（税抜）'],['net','手取り（逆算する）']]},{id:'vat',name:'消費税',list:[['10','10%を足す'],['none','足さない']]},{id:'base',name:'源泉徴収の対象',list:[['fee','税抜の報酬だけ'],['gross','消費税を含む額']]}],outs:['報酬（税抜）','消費税','源泉徴収税額','手取り','注意'],run:each(gensen)},
   site:{cols:['締め日','支払月','支払日'],opts:[{id:'year',name:'計算する年',value:'2027'}],outs:['締め日から支払日まで','受領日から最長（受領日を1日目）','最長になる例','日数の区分'],run:each(site)},
@@ -218,19 +344,20 @@ function copy(tool,rows,res){
   return[[...tool.cols,...tool.outs],...rows.slice(0,n).map((r,i)=>res[i]?[...r.v.map(q),...(Array.isArray(res[i])?res[i]:[res[i].err])]:[''])].map(l=>l.join('\t')).join('\n');
 }
 function defaults(t){const o={};for(const x of t.opts)o[x.id]=x.list?x.list[0][0]:x.value;return o}
-const api={T,cells,paste,copy,total,defaults,gs1,twoMonths};
+const api={T,cells,paste,copy,total,defaults,gs1,twoMonths,HOL,LATE,lateSum,layer,NAMES};
 if(typeof module!=='undefined')module.exports=api;else root.Calc=api;
 })(this);
 </script><script>'use strict';
 (()=>{
 const box=document.getElementById('tool'),id=box.dataset.id,t=Calc.T[id],MAX=1000,body=box.querySelector('tbody'),foot=box.querySelector('tfoot'),say=box.querySelector('.say');
-const start=JSON.parse(box.dataset.rows);let rows=start.map(r=>({v:t.cols.map((_,j)=>r[j]||''),eg:true})),res=[],timer;
+const start=JSON.parse(box.dataset.rows);let rows=start.map(r=>({v:t.cols.map((_,j)=>r[j]||''),eg:true})),res=[],timer,at=0;
 const opts=()=>Object.fromEntries([...box.querySelectorAll('[data-opt]')].map(e=>[e.dataset.opt,e.value]));
 const blank=()=>({v:t.cols.map(()=>'')}),used=r=>r.v.some(x=>x.trim());
 function calc(){
   const live=rows.filter(used),got=t.run(live.map(r=>r.v),opts());let k=0;res=rows.map(r=>used(r)?got[k++]:null);
   [...body.rows].forEach((tr,i)=>{const r=res[i],bad=r&&r.err;tr.classList.toggle('bad',!!bad);
     tr.querySelectorAll('output').forEach((o,j)=>{o.textContent=Array.isArray(r)?r[j]:'';});tr.querySelector('.err').textContent=bad?r.err:''});
+  if(t.draw){const i=rows.findIndex((r,i)=>i>=at&&Array.isArray(res[i])),k=i<0?rows.findIndex((_,i)=>Array.isArray(res[i])):i,f=box.querySelector('.fig');f.innerHTML=k<0?'':t.draw(rows[k].v,opts())+`<p>${rows[k].eg?'例の':''}${k+1}行目の1段の並べ方。上から見た図です。行を押すと切り替わります。</p>`}
   const sum=Calc.total(t,got);foot.hidden=!sum||live.length<2;
   if(sum){const bads=got.filter(r=>r.err).length;foot.innerHTML='';const tr=foot.insertRow(),th=document.createElement('th');th.colSpan=t.cols.length+1;th.textContent=bads?`合計（計算できない${bads}行を除く）`:'合計';tr.append(th);sum.forEach((x,i)=>{const td=tr.insertCell();td.textContent=x;td.dataset.name=t.outs[i]});tr.insertCell()}
 }
@@ -243,6 +370,7 @@ function draw(focus){
   calc();if(focus){const x=body.querySelector(`[data-r="${focus[0]}"][data-c="${focus[1]}"]`);if(x)x.focus()}
 }
 body.addEventListener('input',e=>{const x=e.target;const r=rows[x.dataset.r];r.v[x.dataset.c]=x.value;if(r.eg){r.eg=false;x.closest('tr').firstChild.textContent=+x.dataset.r+1}clearTimeout(timer);timer=setTimeout(calc,60)});
+body.addEventListener('focusin',e=>{if(t.draw&&e.target.dataset.r!==undefined&&+e.target.dataset.r!==at){at=+e.target.dataset.r;calc()}});
 body.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const r=+e.target.dataset.r+1;if(r===rows.length&&rows.length<MAX){rows.push(blank());draw([r,0])}else{const x=body.querySelector(`[data-r="${r}"][data-c="${e.target.dataset.c}"]`);if(x)x.focus()}});
 body.addEventListener('paste',e=>{
   const s=e.clipboardData.getData('text');if(!/[\t\n\r]/.test(s.replace(/[\r\n]+$/,'')))return; // one cell: let the browser do it
