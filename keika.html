@@ -9,16 +9,17 @@ input,select,button,textarea{font:inherit;color:var(--ink);background:var(--in);
 :focus-visible{outline:3px solid var(--go);outline-offset:1px}.tip,.day,.say{font-size:.88rem;color:var(--soft)}.say{min-height:2em}.say textarea{display:block;width:100%}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;font-size:.88rem;color:var(--soft);padding-bottom:6px}
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:right;white-space:nowrap}thead th{font-size:.82rem;font-weight:600;text-align:center;white-space:normal;min-width:5.5em}
-.out{background:var(--out)}.work{width:100%}.work tbody td:not(.out):not(.err){padding:0}.work tbody input{width:100%;min-width:4.6em;border:0;border-radius:0;text-align:right;background:var(--in)}
+.out{background:var(--out)}.work{width:100%}.work tbody td:not(.out):not(.err){padding:0}.work tbody input{width:100%;min-width:calc(var(--w,4.6em) + 22px);border:0;border-radius:0;text-align:right;background:var(--in)}
 .work tbody th,.work thead th:first-child{min-width:0;color:var(--soft);font-weight:400}.work .err,.work thead td,.work tfoot td:last-child{border:0;color:var(--bad);text-align:left;font-size:.85rem;min-width:0}.bad input{box-shadow:inset 3px 0 var(--bad)}
 .text input{min-width:9.5em!important}.work th,.work td{padding:6px 8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{cursor:pointer}.main{background:var(--go);color:var(--paper);border-color:var(--go);font-weight:700}
 .list{list-style:none;padding:0}.list li{border-top:1px solid var(--line);padding:12px 0;margin:0}.list a{font-weight:700}.list span{display:block;font-size:.9rem;color:var(--soft)}
 footer{margin-top:56px;padding-bottom:32px;border-top:3px double var(--line);font-size:.84rem;color:var(--soft)}
 @media(max-width:640px){.work,.work tbody,.work tfoot{display:block}.work thead{display:none}.work tbody tr{display:block;border:1px solid var(--line);margin-bottom:14px}.work tbody th{display:block;text-align:left;border:0}
-.work tbody td,.work tbody td:not(.out):not(.err){display:grid;grid-template-columns:11em 1fr;align-items:center;gap:8px;border:0;border-top:1px solid var(--line);padding:4px 10px;white-space:normal}.work tbody td::before{content:attr(data-name);text-align:left;font-size:.82rem;color:var(--soft)}
+.work tbody td,.work tbody td:not(.out):not(.err){display:grid;grid-template-columns:minmax(5.4em,11em) minmax(8.4em,1fr);align-items:center;gap:8px;border:0;border-top:1px solid var(--line);padding:4px 10px;white-space:normal}.work tbody td::before{content:attr(data-name);text-align:left;font-size:.82rem;color:var(--soft)}
 .work tbody .err{display:block;border:0;padding:0 10px}.work tbody .err:not(:empty){padding:6px 10px}.work tbody .err::before{content:none}.work tbody input{min-width:0}.work tfoot tr{display:block}.work tfoot th,.work tfoot td{display:block;text-align:right}.work tfoot td:empty{display:none}.work tfoot td::before{content:attr(data-name) '　';color:var(--soft);font-size:.82rem}}
 .fig svg{width:100%;max-width:340px;height:auto;display:block}.fig p{margin:4px 0 0;font-size:.9em}
+@media(max-width:400px){.work tbody td:not(.out):not(.err){grid-template-columns:1fr!important;gap:0}.work tbody td:not(.out):not(.err)::before{padding-top:4px}}
 </style></head><body><header><a href="index.html">経理と出荷の計算表</a></header><main><h1>インボイス経過措置の控除額（80・70・50・30%）</h1><p class="lead">免税事業者など、インボイスを出せない相手からの仕入れで控除できる消費税額を、仕入日から割合を選んで計算します。</p>
 <section id="tool" data-id="keika" data-rows="[[&quot;2026/9/30&quot;,&quot;110,000&quot;,&quot;10&quot;],[&quot;2026/10/1&quot;,&quot;110,000&quot;,&quot;10&quot;],[&quot;2026/10/15&quot;,&quot;32,400&quot;,&quot;8&quot;]]"><noscript><p>計算にはJavaScriptが必要です。下の早見表はそのまま読めます。</p></noscript><div class="opts"><label>1円未満の端数<select data-opt="how"><option value="down">切り捨て</option><option value="round">四捨五入</option><option value="up">切り上げ</option></select></label></div><p class="tip">例が入っています。Excelの範囲をコピーして左上の欄に貼り付けると、例は消えて入れ替わります。</p><div class="scroll"><table class="work"><thead><tr><th scope="col">行</th><th scope="col">仕入日</th><th scope="col">税込金額</th><th scope="col">税率</th><th scope="col" class="out">控除割合</th><th scope="col" class="out">消費税相当額</th><th scope="col" class="out">控除できる額</th><th scope="col" class="out">控除できない額</th><th scope="col" class="out">控除後の仕入額</th><td></td></tr></thead><tbody></tbody><tfoot hidden></tfoot></table></div><div class="acts"><button type="button" data-act="copy" class="main">結果をコピー</button><button type="button" data-act="add">行を足す</button><button type="button" data-act="clear">空にする</button></div><div class="say" role="status"></div></section>
 <h2>早見表</h2><div class="scroll" tabindex="0" role="region" aria-label="早見表"><table class="ref"><caption>税込110,000円（税率10%）を仕入れた日ごとの控除額</caption><thead><tr><th scope="col">仕入日</th><th scope="col">税込金額</th><th scope="col">税率</th><th scope="col">控除割合</th><th scope="col">消費税相当額</th><th scope="col">控除できる額</th><th scope="col">控除できない額</th><th scope="col">控除後の仕入額</th></tr></thead><tbody><tr><td>2026/9/30</td><td>110,000</td><td>10</td><td class="out">80%</td><td class="out">10,000</td><td class="out">8,000</td><td class="out">2,000</td><td class="out">102,000</td></tr><tr><td>2026/10/1</td><td>110,000</td><td>10</td><td class="out">70%</td><td class="out">10,000</td><td class="out">7,000</td><td class="out">3,000</td><td class="out">103,000</td></tr><tr><td>2028/10/1</td><td>110,000</td><td>10</td><td class="out">50%</td><td class="out">10,000</td><td class="out">5,000</td><td class="out">5,000</td><td class="out">105,000</td></tr><tr><td>2030/10/1</td><td>110,000</td><td>10</td><td class="out">30%</td><td class="out">10,000</td><td class="out">3,000</td><td class="out">7,000</td><td class="out">107,000</td></tr><tr><td>2031/10/1</td><td>110,000</td><td>10</td><td class="out">0%</td><td class="out">10,000</td><td class="out">0</td><td class="out">10,000</td><td class="out">110,000</td></tr></tbody></table></div><h2>計算のしかた</h2><ul><li>消費税相当額 ＝ 税込金額 × 税率 ÷（100＋税率）</li><li>控除できる額 ＝ 消費税相当額 × その日の割合</li><li>割合は2026年9月30日まで80%、2028年9月30日まで70%、2030年9月30日まで50%、2031年9月30日まで30%、その後は0%です。</li><li>「控除後の仕入額」は、控除できない消費税を仕入れの金額に含めたときの額です。</li></ul><h2>使う前に</h2><ul><li>1つの相手からの税込仕入れが年または事業年度で1億円（2026年10月1日より前に始まる課税期間は10億円）を超えた分は対象外です。この計算では判定しません。</li><li>控除には帳簿と請求書等の保存など、ほかの要件があります。</li><li>1行ごとに端数を処理します。会計ソフトや申告書での積み上げ・割戻しの計算とは、数円違うことがあります。</li></ul><h2>元の資料</h2><ul><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm">国税庁 No.6498 適格請求書等保存方式</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/pdf/0026002-095.pdf">国税庁 令和8年度税制改正の資料（PDF）</a></li></ul><p class="day">資料の確認：2026年12月24日</p><h2>関連する計算</h2><ul><li><a href="gensen.html">報酬の源泉徴収と手取りからの逆算</a></li><li><a href="site.html">支払サイトの日数（締め日と支払日から）</a></li></ul></main><footer><p>入れた内容はこのページの中だけで計算し、外に送りません。ページを閉じると消えます。</p><p>計算と文章は生成AIを使って作り、計算は自動の試験で確かめています。税理士などの専門家の確認は受けていません。大事な金額は、元の資料でも確かめてください。</p><p>作成：okku-lab</p></footer><script>'use strict';
@@ -29,12 +30,13 @@ const Z=s=>String(s==null?'':s).replace(/[\uff01-\uff5e]/g,c=>String.fromCharCod
 class Bad extends Error{}
 const bad=m=>{throw new Bad(m)};
 function num(s,name,{min=0,max=1e11,dec=0,unit=''}={}){
-  let t=Z(s).replace(/^[¥\\\u00a5]\s*/,'');
+  let t=Z(s).replace(/^[¥\\\u00a5\uffe5]\s*/,'');
   if(unit)for(const u of unit.split('|'))if(t.endsWith(u)){t=t.slice(0,-u.length).trim();break}
   if(t==='')bad(name+'を入れてください');
   if(/\d\s+\d/.test(t))bad(name+'に数字が2つ入っています'); // never join them into one
   if(/,/.test(t)&&!/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))bad(name+'のカンマの位置を確かめてください');
   t=t.replace(/,/g,'');
+  if((!dec||unit==='円')&&/^[1-9]\d{0,2}\.\d{3}$/.test(t))bad(name+'の「.」を確かめてください（「,」の打ち間違いなら直してください）');
   if(!/^-?\d+(\.\d+)?$/.test(t))bad(name+'は数字で入れてください');
   const d=(t.split('.')[1]||'').replace(/0+$/,'').length;
   if(d>dec)bad(dec?`${name}は小数${dec}桁までです`:name+'は整数で入れてください');
@@ -194,7 +196,7 @@ const PAPER=[
   {is:'定款',no:'第6号',flat:4e4,say:'会社を設立するときの原本だけです'},{is:'合併* 吸収分割* 新設分割計画書',no:'第5号',flat:4e4},{is:'保証* 債務保証* 連帯保証*',no:'第13号',flat:200,say:'元の契約書に書き足した保証と、身元保証は除きます'},
   {is:'債権譲渡* 債務引受*',no:'第15号',free:M,to:[[1/0,200]]},
   {is:'建設工事* 建設工事請負* 工事請負* 建築工事請負* 建物建築工事請負* 工事注文請書',no:'第2号',free:M,to:TWO,cut:[[1e6,0],[2e6,200],[3e6,500],[5e6,1000],...CUT]},
-  {is:'請負* 広告* 設計* 設計請負* 製作請負* 加工請負* 物品加工注文請書 請負金額変更*',no:'第2号',free:M,to:TWO},
+  {is:'請負* 広告* 設計* 設計請負* 製作請負* 加工請負* 物品加工注文請書',no:'第2号',free:M,to:TWO},
   {is:'不動産売買* 土地売買* 建物売買* 土地建物売買* 不動産譲渡* 不動産交換* 不動産売渡証書',no:'第1号の1',free:M,to:ONE,cut:[[1e5,0],[5e5,200],[1e6,500],[5e6,1000],...CUT]},
   {is:'消費貸借* 金銭消費貸借* 借用書 借用証 借用証書 金銭借用書 金銭借用証書 運送* 貨物運送* 運送引受書 貨物運送引受書 土地賃貸借* 借地権設定* 借地権譲渡* 営業譲渡* 事業譲渡*',no:'第1号',free:M,to:ONE}];
 const NAMES=new Map(PAPER.flatMap(p=>p.is.split(' ').flatMap(x=>x.endsWith('*')?['','契約','契約書'].map(e=>[x.slice(0,-1)+e,p]):[[x,p]])));
@@ -202,8 +204,11 @@ const step=(t,n)=>t.find(x=>n<=x[0])[1];
 function inshi(r){
   const w=Z(r[0]).replace(/\s/g,'');if(!w)bad('文書の種類を入れてください');
   const p=NAMES.get(w);
-  if(!p)bad(/委託/.test(w)?'業務委託契約書は中身で変わります。「請負」か「基本契約」のどちらに当たるかを確かめて入れてください':/賃貸/.test(w)?'建物などの賃貸借契約書は、印紙税の一覧表に載っていません。土地だけなら「土地賃貸借」と入れてください':/売買/.test(w)?'物の売買契約書は扱いません。不動産なら「不動産売買」、続く取引の決まりなら「基本契約」と入れてください':'この名前では決められません。下の「使える名前」のとおりに入れてください');
+  if(!p)bad(/変更/.test(w)&&!/定款/.test(w)?'変更契約書は、入れる金額が場合で変わります。下の「計算のしかた」のとおりの額を、元の契約の種類（「請負」など）で入れてください':/委託/.test(w)?'業務委託契約書は中身で変わります。「請負」か「基本契約」のどちらに当たるかを確かめて入れてください':/賃貸/.test(w)?'建物などの賃貸借契約書は、印紙税の一覧表に載っていません。土地だけなら「土地賃貸借」と入れてください':/売買/.test(w)?'物の売買契約書は扱いません。不動産なら「不動産売買」、続く取引の決まりなら「基本契約」と入れてください':'この名前では決められません。下の「使える名前」のとおりに入れてください');
   const day=Z(r[2])?date(r[2],'作成日'):null;if(day!==null&&day<utc(2014,4,1))bad('作成日は2014年4月1日以後で入れてください');
+  if(p.no==='第7号'&&Z(r[1])&&!/^((記載)?(なし|無し|無)|[-ー]+)$/.test(Z(r[1]).replace(/\s/g,''))){ // an amount can move it to another kind of paper
+    if(!/売買|特約|代理/.test(w))bad('契約金額が書いてある基本契約は、中身で税額が変わります。請負なら「請負」、運送なら「運送」、物の売買なら「売買取引基本契約」と入れてください');
+    return[yen(p.flat),yen(p.flat),p.no,'請負や運送の契約で金額が書いてあれば、「請負」「運送」で入れてください。'+p.say]}
   if(p.flat)return[yen(p.flat),yen(p.flat),p.no,p.say||'金額に関係なく同じ税額です'];
   const a=Z(r[1]).replace(/\s/g,'');if(!a)bad('金額を入れてください。書いていない文書は「記載なし」と入れてください');
   if(/^(記載)?(なし|無し|無)$/.test(a))return p.none===0?['0','0',p.no,'金額のない手形は非課税です。金額を書き足した人が納めます']:['200','200',p.no,'金額の記載がないもの'];
@@ -236,9 +241,9 @@ function closed(text){ // "12/29-1/3, 8/13" every year, or whole dates once
     const e=part.split(/[~〜]|-(?=\d+\/|\d{4}\/)/),q=e.map(x=>/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})$/.exec(x));
     if(e.length>2||q.some(x=>!x)||q.length===2&&!q[0][1]!==!q[1][1])bad('会社の休みは「12/29-1/3, 8/13」の形で入れてください');
     if(q.some(x=>+x[2]<1||+x[2]>12||+x[3]<1||+x[3]>last(x[1]?+x[1]:2024,+x[2])))bad('会社の休みに実在しない日付があります');
-    const[a,b]=[q[0],q[1]||q[0]];
+    const[a,b]=[q[0],q[1]&&q[1][0]!==q[0][0]?q[1]:q[0]];
     if(a[1]){const s=utc(+a[1],+a[2],+a[3]),f=utc(+b[1],+b[2],+b[3]);if(f<s)bad('会社の休みの終わりが始まりより前です');out.push([s,f])}
-    else for(let y=2023;y<=2027;y++){const s=utc(y,+a[2],Math.min(+a[3],last(y,+a[2])));let f=utc(y,+b[2],Math.min(+b[3],last(y,+b[2])));if(f<s)f=utc(y+1,+b[2],Math.min(+b[3],last(y+1,+b[2])));if(f-s>90*DAY)bad('会社の休みが90日を超えています。始まりと終わりの順を確かめてください');out.push([s,f])}
+    else for(let y=2023;y<=2027;y++){if(a===b&&+a[3]>last(y,+a[2]))continue;const s=utc(y,+a[2],+a[3]);let f=utc(y,+b[2],Math.min(+b[3],last(y,+b[2])));if(f<s)f=utc(y+1,+b[2],Math.min(+b[3],last(y+1,+b[2])));if(f-s>90*DAY)bad('会社の休みが90日を超えています。始まりと終わりの順を確かめてください');out.push([s,f])}
   }
   return t=>out.some(([s,f])=>s<=t&&t<=f);
 }
@@ -271,30 +276,31 @@ function entai(r,o){
   const low={},high={};let nl=0,nh=0;
   for(let t=due+DAY;t<=paid;t+=DAY){if(t>=from&&t<=to){skip++;continue}const y=LATE[new Date(t).getUTCFullYear()];if(t<=limit){low[y[0]]=(low[y[0]]||0)+1;nl++}else{high[y[1]]=(high[y[1]]||0)+1;nh++}}
   const a=lateSum(base,low),b=lateSum(base,high),sum=a+b,due2=sum<1000?0:sum-sum%100,say=[];
-  if(paid<=due)say.push('期限内の納付なので、かかりません');else if(!base)say.push('1万円未満の税額にはかかりません');else if(!due2)say.push('1,000円未満なので、納めなくてよい額です');
+  if(paid<=due)say.push(paid<due?'納付日が期限より前なので、かかりません。日付の列が逆になっていないか確かめてください':'期限内の納付なので、かかりません');else if(!base)say.push('1万円未満の税額にはかかりません');else if(!due2)say.push('1,000円未満なので、納めなくてよい額です');
   if(skip)say.push(`${skip}日を計算から除きました（申告期限から1年を過ぎた分）`);if(filed!==null&&o.kind!=='amend'&&filed>clip(new Date(due).getUTCFullYear()+1,new Date(due).getUTCMonth()+1,new Date(due).getUTCDate()))say.push('修正申告なら、上の「申告日を入れた行の扱い」を変えてください（額が下がります）');
   return[nl+nh+'日',yen(a),yen(b),yen(due2),say.join('。')];
 }
 
-// ---- boxes on a pallet, in millimetres: every way of cutting straight across, then the pinwheel of five blocks on top
+// ---- boxes on a pallet, in millimetres: every way of cutting straight across, and the pinwheel of five blocks
 const PAL={t11:[1100,1100],t12:[1200,1000],e1:[1200,800],t9:[900,900]},packed=new Map();
 function layer(L,D,a,b){
   const key=[L,D,a,b].join();if(packed.has(key))return packed.get(key);
   const pts=max=>{const s=new Set();for(let i=0;i<=max;i+=a)for(let j=i;j<=max;j+=b)s.add(j);return[...s].sort((x,y)=>x-y)},X=pts(L),Y=pts(D);
   const snap=(p,v)=>{let l=0,h=p.length-1;while(l<h){const m=l+h+1>>1;if(p[m]<=v)l=m;else h=m-1}return l};
-  const nx=X.length,ny=Y.length,I=nx-1,J=ny-1,f=new Int32Array(nx*ny),how=new Int32Array(nx*ny),at=(i,j)=>i*ny+j; // how: 0, 1 = one block, 2+2c = cut at X[c], 3+2c = cut at Y[c]
+  const nx=X.length,ny=Y.length,I=nx-1,J=ny-1,f=new Int32Array(nx*ny),how=new Int32Array(nx*ny),fives=new Map(),at=(i,j)=>i*ny+j; // how: 0, 1 = one block, 2+2c = cut at X[c], 3+2c = cut at Y[c]
+  const five=(i,j,cap)=>{const o=at(i,j),rx=X.map(x=>snap(X,Math.max(0,X[i]-x))),ry=Y.map(y=>snap(Y,Math.max(0,Y[j]-y)));let n=f[o],best=null;
+    for(let p=1;p<i&&n<cap;p++)for(let q=p+1;q<i&&n<cap;q++){const mx=snap(X,X[q]-X[p]);for(let r=1;r<j;r++)for(let s=r+1;s<j;s++){
+      const v=f[at(p,s)]+f[at(q,ry[s])]+f[at(rx[p],r)]+f[at(rx[q],ry[r])]+f[at(mx,snap(Y,Y[s]-Y[r]))];if(v>n){n=v;best=[p,q,r,s,rx,ry,mx]}}}
+    if(best){f[o]=n;how[o]=-1;fives.set(o,best)}};
   for(let i=1;i<nx;i++)for(let j=1;j<ny;j++){const x=X[i],y=Y[j],cap=Math.floor(x*y/(a*b)),u=Math.floor(x/b)*Math.floor(y/a);let v=Math.floor(x/a)*Math.floor(y/b),h=0;if(u>v){v=u;h=1}
     for(let c=1;c<i&&v<cap;c++){const s=f[at(c,j)]+f[at(snap(X,x-X[c]),j)];if(s>v){v=s;h=2+2*c}}
     for(let c=1;c<j&&v<cap;c++){const s=f[at(i,c)]+f[at(i,snap(Y,y-Y[c]))];if(s>v){v=s;h=3+2*c}}
-    f[at(i,j)]=v;how[at(i,j)]=h}
+    f[at(i,j)]=v;how[at(i,j)]=h;if(nx*ny<=600||i===I&&j===J&&nx*ny<=3600)five(i,j,cap)}
   const boxes=[],put=(x0,y0,i,j)=>{if(!f[at(i,j)])return;const h=how[at(i,j)],c=h-2>>1;
+    if(h<0){const[p,q,r,s,rx,ry,mx]=fives.get(at(i,j));put(x0,y0,p,s);put(x0,y0+Y[s],q,ry[s]);put(x0+X[p],y0,rx[p],r);put(x0+X[q],y0+Y[r],rx[q],ry[r]);put(x0+X[p],y0+Y[r],mx,snap(Y,Y[s]-Y[r]));return}
     if(h<2){const[w,d]=h?[b,a]:[a,b];for(let p=0;p<Math.floor(X[i]/w);p++)for(let q=0;q<Math.floor(Y[j]/d);q++)boxes.push([x0+p*w,y0+q*d,w,d])}
     else if(h%2){put(x0,y0,i,c);put(x0,y0+Y[c],i,snap(Y,Y[j]-Y[c]))}else{put(x0,y0,c,j);put(x0+X[c],y0,snap(X,X[i]-X[c]),j)}};
-  const cap=Math.floor(X[I]*Y[J]/(a*b));let n=f[at(I,J)],five=null;
-  if(n<cap&&nx*ny<=3600){const rx=X.map(x=>snap(X,L-x)),ry=Y.map(y=>snap(Y,D-y));
-    for(let p=1;p<nx&&n<cap;p++)for(let q=p+1;q<nx&&n<cap;q++){const mx=snap(X,X[q]-X[p]);for(let r=1;r<ny;r++)for(let s=r+1;s<ny;s++){
-      const v=f[at(p,s)]+f[at(q,ry[s])]+f[at(rx[p],r)]+f[at(rx[q],ry[r])]+f[at(mx,snap(Y,Y[s]-Y[r]))];if(v>n){n=v;five=[p,q,r,s]}}}}
-  if(five){const[p,q,r,s]=five;put(0,0,p,s);put(0,Y[s],q,snap(Y,D-Y[s]));put(X[p],0,snap(X,L-X[p]),r);put(X[q],Y[r],snap(X,L-X[q]),snap(Y,D-Y[r]));put(X[p],Y[r],snap(X,X[q]-X[p]),snap(Y,Y[s]-Y[r]))}else put(0,0,I,J);
+  const n=f[at(I,J)];put(0,0,I,J);
   if(packed.size>2000)packed.clear();const out={n,boxes};packed.set(key,out);return out;
 }
 const flat=(r,o)=>{const q={unit:'cm',min:5,max:200,dec:1},a=num(r[0],'縦',q),b=num(r[1],'横',q),[L,D]=PAL[o.pal||'t11'];return{a,b,L,D,...layer(L,D,Math.round(Math.max(a,b)*10),Math.round(Math.min(a,b)*10))}};
@@ -304,12 +310,13 @@ function pallet(r,o){
   if(!p.n)bad('この箱は、選んだパレットに載りません');const lay=Math.floor(Math.round(high*10)/Math.round(h*10));if(!lay)bad('箱の高さが、積む高さの上限を超えています');
   const heavy=kg===null?1/0:Math.floor(Math.round(most*100)/Math.round(kg*100));if(!heavy)bad('1個で重さの上限を超えています');
   const all=Math.min(p.n*lay,heavy),used=Math.ceil(all/p.n);
-  return[yen(p.n),String(used),yen(all),pct(p.n*p.a*p.b*100,p.L*p.D),fix(used*h,1),kg===null?'':fix(all*kg,1),want===null?'':yen(Math.ceil(want/all)),all<p.n*lay?'重さ':'高さ'];
+  return[yen(p.n),String(used),yen(all),pct(Math.min(p.n,all)*p.a*p.b*100,p.L*p.D),fix(used*h,1),kg===null?'':fix(all*kg,1),want===null?'':yen(Math.ceil(want/all)),all<p.n?'重さ（1段に満たない）':all<p.n*lay?'重さ':'高さ'];
 }
 // one layer seen from above
 function drawPallet(r,o){
   let p;try{p=flat(r,o)}catch(e){if(e instanceof Bad)return'';throw e}if(!p.n)return'';
-  return`<svg viewBox="-10 -10 ${p.L+20} ${p.D+20}" role="img" aria-label="1段に${p.n}個を並べた図"><rect width="${p.L}" height="${p.D}" fill="#e9dcc3" stroke="#6b5a3c" stroke-width="6"/>${p.boxes.map(([x,y,w,d])=>`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${d-6}" rx="4" fill="${w>=d?'#c79a5b':'#dcb981'}" stroke="#5a4526" stroke-width="3"/>`).join('')}</svg>`;
+  const res=each(pallet)([r],o)[0],put=Array.isArray(res)?Number(res[2].replace(/,/g,'')):p.n; // boxes too many for the weight are only outlined
+  return`<svg viewBox="-10 -10 ${p.L+20} ${p.D+20}" role="img" aria-label="1段に${p.n}個を並べた図${put<p.n?`（重さの上限で載るのは${put}個）`:''}"><rect width="${p.L}" height="${p.D}" fill="#e9dcc3" stroke="#6b5a3c" stroke-width="6"/>${p.boxes.map(([x,y,w,d],i)=>`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${d-6}" rx="4" fill="${i>=put?'none':w>=d?'#c79a5b':'#dcb981'}" stroke="#5a4526" stroke-width="3"/>`).join('')}</svg>`;
 }
 
 const TWELVE={id:'twelve',name:'12桁のとき',list:[['jan','JANの末尾がないもの'],['upc','UPC（末尾まである）']]};
@@ -342,11 +349,29 @@ function cells(s){
     if(i>=s.length)return out;if(s[i++]==='\n')out.push([])}
 }
 // rows: {v:[...], eg:true while it is still our example}. Examples never stay beside pasted data.
-function paste(rows,cols,r0,c0,text,max){
-  const lines=cells(text),head=lines.length>1&&lines[0].some(x=>cols.includes(x));if(head)lines.shift();
-  const out=rows.map(r=>r.eg?{v:cols.map(()=>'')}:{v:[...r.v]}),fit=lines.slice(0,max-r0),room=cols.length-c0;
-  fit.forEach((l,i)=>{while(out.length<=r0+i)out.push({v:cols.map(()=>'')});l.slice(0,room).forEach((x,j)=>{out[r0+i].v[c0+j]=x})});
-  return{rows:out,head,put:fit.length,cut:lines.length-fit.length,wide:lines.some(l=>l.slice(room).some(Boolean)),cleared:rows.some(r=>r.eg)};
+const called=(cols,x)=>{x=Z(x).replace(/\s/g,'');return x?cols.findIndex(c=>{const u=/(cm|kg|%)$/,all=[c,...c.split(' か ')].map(c=>Z(c).replace(/\s/g,''));return all.some(c=>[c,c.replace(/\(.*\)$/,''),c.replace(u,''),c.replace(u,'($1)')].includes(x))}):-1};
+// With headings, each column goes where its heading says. What cannot be told apart is never pasted: {err} and nothing changes.
+// reads: says whether a line can be worked out as it is, to know headings under other names from data
+function paste(rows,cols,r0,c0,text,max,reads){
+  let lines=cells(text),left=[],moved=false,above=0,to=null;const q=a=>a.map(x=>`「${x}」`).join('');
+  // words only: no cell is a number or a date, and none says there is no amount
+  const wordy=l=>l.some(Boolean)&&!l.some(x=>/^[-¥\\\u00a5]?\s*\d[\d\s,.\/\-+%年月日円個営業日掛けcmkgE]*$|^(記載)?(なし|無し|無)$|^(令和|平成|[RrHh])\s*(\d|元)|^[-ー]+$/.test(Z(x))),was=i=>{const o=rows[r0+i];return o&&!o.eg?o.v:cols.map(()=>'')};
+  const at=lines.length>1?lines.slice(0,30).findIndex(l=>l.filter(x=>called(cols,x)>=0).length>=(wordy(l)?1:2)):-1;
+  // the lines before the first one that can be worked out
+  let top=at;if(at<0&&reads){top=lines.slice(0,30).findIndex((l,i)=>reads(was(i).map((v,k)=>k>=c0&&k-c0<l.length?l[k-c0]:v)));if(top<0)top=Math.min(lines.length,30)}
+  const first=lines.slice(0,Math.max(0,top+(at>=0)));
+  // a unit of its own anywhere in the table: thousands of yen, millimetres, grams
+  const unit=lines.length>1&&lines.flat().map(Z).find(x=>/単位.*(mm|ミリ|[百千万]円|グラム|トン)|[(](mm|m|g|t|[百千]*[百千万]円)[)]|^(mm|[百千]*[百千万]円)$/.test(x)||/単位[:\s]*(m|g|t)\)?$/.test(x));
+  if(unit)return{err:`貼り付けませんでした。表に「${unit}」とあります。円・cm・kgに直してから、単位の行を除いて貼ってください。`};
+  if(at>=0){
+    const names=lines[at],is=names.map(x=>called(cols,x)),gone=cols.filter((_,k)=>!is.includes(k));above=lines.slice(0,at).filter(l=>l.some(Boolean)).length;lines=lines.slice(at+1);
+    names.forEach((x,j)=>{if((is[j]<0||is.indexOf(is[j])!==j)&&(x||lines.some(l=>l[j])))left.push(x||`${j+1}列目（見出しなし）`)});
+    if(left.length&&gone.length)return{err:`貼り付けませんでした。見出し${q(left)}が、どの列か分かりません。${q(gone)}に当たる列なら見出しをその名前に直し、関係のない列なら除いて、もう一度貼ってください。`};
+    moved=is.some((k,j)=>k>=0&&k!==j);to=is.map((k,j)=>is.indexOf(k)===j?k:-1);
+  }else if(lines.length>1&&first.some(l=>wordy(l)&&l.filter(Boolean).length>1))return{err:`貼り付けませんでした。見出しが、どの列か分かりません。見出しを${q(cols)}に合わせるか、見出しの行を除いて貼ってください。`};
+  const out=rows.map(r=>r.eg?{v:cols.map(()=>'')}:{v:[...r.v]}),fit=lines.slice(0,max-r0),room=cols.length-c0,stay=to?cols.filter((_,k)=>!to.includes(k)&&fit.some((_,i)=>was(i)[k])):[];
+  fit.forEach((l,i)=>{while(out.length<=r0+i)out.push({v:cols.map(()=>'')});if(to)to.forEach((k,j)=>{if(k>=0)out[r0+i].v[k]=l[j]||''});else l.slice(0,room).forEach((x,j)=>{out[r0+i].v[c0+j]=x})});
+  return{rows:out,head:at>=0,put:fit.length,cut:lines.length-fit.length,wide:!to&&lines.some(l=>l.slice(room).some(Boolean)),cleared:rows.some(r=>r.eg),moved,left,above,stay};
 }
 // one line for each line of the table, empty ones too, so that it can be pasted back beside the original
 function copy(tool,rows,res){
@@ -371,21 +396,23 @@ function calc(){
   const sum=Calc.total(t,got);foot.hidden=!sum||live.length<2;
   if(sum){const bads=got.filter(r=>r.err).length;foot.innerHTML='';const tr=foot.insertRow(),th=document.createElement('th');th.colSpan=t.cols.length+1;th.textContent=bads?`合計（計算できない${bads}行を除く）`:'合計';tr.append(th);sum.forEach((x,i)=>{const td=tr.insertCell();td.textContent=x;td.dataset.name=t.outs[i]});tr.insertCell()}
 }
+// every column is as wide as its longest entry
+const wide=s=>[...s].reduce((n,c)=>n+(c>'\u00ff'?2:1),0),fit=()=>t.cols.forEach((_,j)=>{const n=Math.min(26,Math.max(5,...rows.map(r=>wide(r.v[j]))))+1;body.querySelectorAll(`[data-c="${j}"]`).forEach(x=>x.style.setProperty('--w',n+'ch'))});
 function draw(focus){
   body.textContent='';
   rows.forEach((r,i)=>{const tr=body.insertRow(),n=document.createElement('th');n.scope='row';n.textContent=r.eg?'例':i+1;tr.append(n);
     t.cols.forEach((c,j)=>{const x=document.createElement('input');x.value=r.v[j];x.setAttribute('aria-label',`${i+1}行目 ${c}`);x.dataset.r=i;x.dataset.c=j;x.autocomplete='off';const td=tr.insertCell();td.dataset.name=c;td.append(x)});
     t.outs.forEach(o=>{const td=tr.insertCell();td.dataset.name=o;td.className='out';td.append(document.createElement('output'))});
     const e=tr.insertCell();e.className='err'});
-  calc();if(focus){const x=body.querySelector(`[data-r="${focus[0]}"][data-c="${focus[1]}"]`);if(x)x.focus()}
+  fit();calc();if(focus){const x=body.querySelector(`[data-r="${focus[0]}"][data-c="${focus[1]}"]`);if(x)x.focus()}
 }
-body.addEventListener('input',e=>{const x=e.target;const r=rows[x.dataset.r];r.v[x.dataset.c]=x.value;if(r.eg){r.eg=false;x.closest('tr').firstChild.textContent=+x.dataset.r+1}clearTimeout(timer);timer=setTimeout(calc,60)});
+body.addEventListener('input',e=>{const x=e.target;const r=rows[x.dataset.r];r.v[x.dataset.c]=x.value;if(r.eg){r.eg=false;x.closest('tr').firstChild.textContent=+x.dataset.r+1}clearTimeout(timer);timer=setTimeout(()=>{fit();calc()},60)});
 body.addEventListener('focusin',e=>{if(t.draw&&e.target.dataset.r!==undefined&&+e.target.dataset.r!==at){at=+e.target.dataset.r;calc()}});
 body.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const r=+e.target.dataset.r+1;if(r===rows.length&&rows.length<MAX){rows.push(blank());draw([r,0])}else{const x=body.querySelector(`[data-r="${r}"][data-c="${e.target.dataset.c}"]`);if(x)x.focus()}});
 body.addEventListener('paste',e=>{
   const s=e.clipboardData.getData('text');if(!/[\t\n\r]/.test(s.replace(/[\r\n]+$/,'')))return; // one cell: let the browser do it
-  e.preventDefault();const r=+e.target.dataset.r,c=+e.target.dataset.c,p=Calc.paste(rows,t.cols,r,c,s,MAX);rows=p.rows;draw([r,c]);
-  say.textContent=`${p.head?'見出しの行を除き、':''}${p.put}行を貼り付けました。${p.cleared?'例は消しました。':''}${p.cut?`${MAX}行を超えた${p.cut}行は入っていません。`:''}${p.wide?'右にはみ出した列は入っていません。':''}`;
+  e.preventDefault();const r=+e.target.dataset.r,c=+e.target.dataset.c,p=Calc.paste(rows,t.cols,r,c,s,MAX,v=>!t.run([v],opts())[0].err);if(p.err){say.textContent=p.err;return}rows=p.rows;draw([r,c]);
+  say.textContent=`${p.above?`見出しより上の${p.above}行を除き、`:''}${p.moved?'見出しの名前に合わせて列を入れ替え、':p.head?'見出しの行を除き、':''}${p.put}行を貼り付けました。${p.cleared?'例は消しました。':''}${p.cut?`${MAX}行を超えた${p.cut}行は入っていません。`:''}${p.wide?'右にはみ出した列は入っていません。':''}${p.stay.length?`前の値のままの列：${p.stay.join('、')}。`:''}${p.left.length?`入れなかった列：${p.left.join('、')}。`:''}`;
 });
 box.querySelectorAll('[data-opt]').forEach(e=>e.addEventListener('input',calc));
 box.addEventListener('click',async e=>{
